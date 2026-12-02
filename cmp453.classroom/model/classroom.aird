@@ -4,7 +4,7 @@
     <semanticResources>classroom.ecore</semanticResources>
     <ownedViews xmi:type="viewpoint:DView" uid="_zL_SsO5KEfGCcqAkBq41hg">
       <viewpoint xmi:type="description:Viewpoint" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']"/>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_zOyIAO5KEfGCcqAkBq41hg" name="classroom" repPath="#_zN6lUO5KEfGCcqAkBq41hg" changeId="1796226151591">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_zOyIAO5KEfGCcqAkBq41hg" name="classroom" repPath="#_zN6lUO5KEfGCcqAkBq41hg" changeId="1796227166173">
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
         <target xmi:type="ecore:EPackage" href="classroom.ecore#/"/>
       </ownedRepresentationDescriptors>
@@ -422,7 +422,7 @@
             <styles xmi:type="notation:FilteringStyle" xmi:id="_Xi0Xcu5vEfGi56NQyCG7eg"/>
           </children>
           <styles xmi:type="notation:ShapeStyle" xmi:id="_XizwZO5vEfGi56NQyCG7eg" fontName="Segoe UI" fontHeight="8"/>
-          <layoutConstraint xmi:type="notation:Bounds" xmi:id="_XizwZe5vEfGi56NQyCG7eg" x="950" y="810"/>
+          <layoutConstraint xmi:type="notation:Bounds" xmi:id="_XizwZe5vEfGi56NQyCG7eg" x="1275" y="800"/>
         </children>
         <children xmi:type="notation:Node" xmi:id="_Xi0Xc-5vEfGi56NQyCG7eg" type="2003" element="_XgYugO5vEfGi56NQyCG7eg">
           <children xmi:type="notation:Node" xmi:id="_Xi0Xdu5vEfGi56NQyCG7eg" type="5007"/>
@@ -586,33 +586,33 @@
         </edges>
         <edges xmi:type="notation:Edge" xmi:id="_Xjd3su5vEfGi56NQyCG7eg" type="4001" element="_XhuLRu5vEfGi56NQyCG7eg" source="_XizwY-5vEfGi56NQyCG7eg" target="_Xip_a-5vEfGi56NQyCG7eg">
           <children xmi:type="notation:Node" xmi:id="_Xjd3tu5vEfGi56NQyCG7eg" type="6001">
-            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_Xjd3t-5vEfGi56NQyCG7eg" y="-10"/>
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_Xjd3t-5vEfGi56NQyCG7eg" x="377" y="6"/>
           </children>
           <children xmi:type="notation:Node" xmi:id="_Xjd3uO5vEfGi56NQyCG7eg" type="6002">
-            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_Xjd3ue5vEfGi56NQyCG7eg" y="10"/>
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_Xjd3ue5vEfGi56NQyCG7eg" x="1" y="49"/>
           </children>
           <children xmi:type="notation:Node" xmi:id="_Xjd3uu5vEfGi56NQyCG7eg" type="6003">
-            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_Xjd3u-5vEfGi56NQyCG7eg" y="10"/>
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_Xjd3u-5vEfGi56NQyCG7eg" x="109" y="11"/>
           </children>
           <styles xmi:type="notation:ConnectorStyle" xmi:id="_Xjd3s-5vEfGi56NQyCG7eg" routing="Rectilinear"/>
           <styles xmi:type="notation:FontStyle" xmi:id="_Xjd3tO5vEfGi56NQyCG7eg" fontColor="7490599" fontName="Segoe UI" fontHeight="8"/>
-          <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_Xjd3te5vEfGi56NQyCG7eg" points="[0, 0, 0, 0]$[0, 0, 0, 0]"/>
+          <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_Xjd3te5vEfGi56NQyCG7eg" points="[-79, 29, 480, 69]$[-571, 29, -12, 69]$[-571, 9, -12, 49]"/>
           <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_XjeewO5vEfGi56NQyCG7eg" id="(0.5,0.5)"/>
           <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_Xjeewe5vEfGi56NQyCG7eg" id="(0.5,0.5)"/>
         </edges>
         <edges xmi:type="notation:Edge" xmi:id="_Xjeewu5vEfGi56NQyCG7eg" type="4001" element="_XhuyVu5vEfGi56NQyCG7eg" source="_Xi0Xc-5vEfGi56NQyCG7eg" target="_Xi0-gO5vEfGi56NQyCG7eg">
           <children xmi:type="notation:Node" xmi:id="_Xjeexu5vEfGi56NQyCG7eg" type="6001">
-            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_Xjeex-5vEfGi56NQyCG7eg" y="-10"/>
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_Xjeex-5vEfGi56NQyCG7eg" x="28" y="-10"/>
           </children>
           <children xmi:type="notation:Node" xmi:id="_XjeeyO5vEfGi56NQyCG7eg" type="6002">
-            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_Xjeeye5vEfGi56NQyCG7eg" y="10"/>
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_Xjeeye5vEfGi56NQyCG7eg" x="-10" y="10"/>
           </children>
           <children xmi:type="notation:Node" xmi:id="_XjfF0O5vEfGi56NQyCG7eg" type="6003">
-            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_XjfF0e5vEfGi56NQyCG7eg" y="10"/>
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_XjfF0e5vEfGi56NQyCG7eg" x="10" y="10"/>
           </children>
           <styles xmi:type="notation:ConnectorStyle" xmi:id="_Xjeew-5vEfGi56NQyCG7eg" routing="Rectilinear"/>
           <styles xmi:type="notation:FontStyle" xmi:id="_XjeexO5vEfGi56NQyCG7eg" fontColor="7490599" fontName="Segoe UI" fontHeight="8"/>
-          <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_Xjeexe5vEfGi56NQyCG7eg" points="[0, 0, 0, 0]$[0, 0, 0, 0]"/>
+          <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_Xjeexe5vEfGi56NQyCG7eg" points="[-41, -49, -315, 501]$[-41, -270, -315, 280]$[250, -270, -24, 280]$[250, -501, -24, 49]"/>
           <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_XjfF0u5vEfGi56NQyCG7eg" id="(0.5,0.5)"/>
           <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_XjfF0-5vEfGi56NQyCG7eg" id="(0.5,0.5)"/>
         </edges>
@@ -634,17 +634,17 @@
         </edges>
         <edges xmi:type="notation:Edge" xmi:id="_Xjfs4u5vEfGi56NQyCG7eg" type="4001" element="_XhxOkO5vEfGi56NQyCG7eg" source="_XipYVO5vEfGi56NQyCG7eg" target="_XioxR-5vEfGi56NQyCG7eg">
           <children xmi:type="notation:Node" xmi:id="_Xjfs5u5vEfGi56NQyCG7eg" type="6001">
-            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_Xjfs5-5vEfGi56NQyCG7eg" y="-10"/>
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_Xjfs5-5vEfGi56NQyCG7eg" x="-69" y="-10"/>
           </children>
           <children xmi:type="notation:Node" xmi:id="_Xjfs6O5vEfGi56NQyCG7eg" type="6002">
-            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_Xjfs6e5vEfGi56NQyCG7eg" y="10"/>
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_Xjfs6e5vEfGi56NQyCG7eg" x="-19" y="3"/>
           </children>
           <children xmi:type="notation:Node" xmi:id="_Xjfs6u5vEfGi56NQyCG7eg" type="6003">
-            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_Xjfs6-5vEfGi56NQyCG7eg" y="10"/>
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_Xjfs6-5vEfGi56NQyCG7eg" x="-24" y="-55"/>
           </children>
           <styles xmi:type="notation:ConnectorStyle" xmi:id="_Xjfs4-5vEfGi56NQyCG7eg" routing="Tree"/>
           <styles xmi:type="notation:FontStyle" xmi:id="_Xjfs5O5vEfGi56NQyCG7eg" fontName="Segoe UI" fontHeight="8"/>
-          <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_Xjfs5e5vEfGi56NQyCG7eg" points="[0, 0, 0, 0]$[0, 0, 0, 0]"/>
+          <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_Xjfs5e5vEfGi56NQyCG7eg" points="[0, -49, -333, 171]$[0, -88, -333, 132]$[335, -88, 2, 132]$[335, -171, 2, 49]"/>
           <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_XjgT8O5vEfGi56NQyCG7eg" id="(0.5,0.5)"/>
           <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_XjgT8e5vEfGi56NQyCG7eg" id="(0.5,0.5)"/>
         </edges>
@@ -794,17 +794,17 @@
         </edges>
         <edges xmi:type="notation:Edge" xmi:id="_Xjklbu5vEfGi56NQyCG7eg" type="4001" element="_Xh5KYO5vEfGi56NQyCG7eg" source="_XizJUO5vEfGi56NQyCG7eg" target="_XixUJ-5vEfGi56NQyCG7eg">
           <children xmi:type="notation:Node" xmi:id="_XjlMcO5vEfGi56NQyCG7eg" type="6001">
-            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_XjlMce5vEfGi56NQyCG7eg" y="-10"/>
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_XjlMce5vEfGi56NQyCG7eg" x="-31" y="-10"/>
           </children>
           <children xmi:type="notation:Node" xmi:id="_XjlMcu5vEfGi56NQyCG7eg" type="6002">
             <layoutConstraint xmi:type="notation:Bounds" xmi:id="_XjlMc-5vEfGi56NQyCG7eg" y="10"/>
           </children>
           <children xmi:type="notation:Node" xmi:id="_XjlMdO5vEfGi56NQyCG7eg" type="6003">
-            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_XjlMde5vEfGi56NQyCG7eg" y="10"/>
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_XjlMde5vEfGi56NQyCG7eg" x="-31" y="10"/>
           </children>
           <styles xmi:type="notation:ConnectorStyle" xmi:id="_Xjklb-5vEfGi56NQyCG7eg" routing="Tree"/>
           <styles xmi:type="notation:FontStyle" xmi:id="_XjklcO5vEfGi56NQyCG7eg" fontName="Segoe UI" fontHeight="8"/>
-          <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_Xjklce5vEfGi56NQyCG7eg" points="[0, 0, 0, 0]$[0, 0, 0, 0]"/>
+          <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_Xjklce5vEfGi56NQyCG7eg" points="[-1, -49, 309, 281]$[-1, -235, 309, 95]$[-309, -235, 1, 95]$[-309, -281, 1, 49]"/>
           <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_XjlMdu5vEfGi56NQyCG7eg" id="(0.5,0.5)"/>
           <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_XjlMd-5vEfGi56NQyCG7eg" id="(0.5,0.5)"/>
         </edges>
@@ -816,11 +816,11 @@
             <layoutConstraint xmi:type="notation:Bounds" xmi:id="_XjlMf-5vEfGi56NQyCG7eg" y="10"/>
           </children>
           <children xmi:type="notation:Node" xmi:id="_XjlMgO5vEfGi56NQyCG7eg" type="6003">
-            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_XjlMge5vEfGi56NQyCG7eg" y="10"/>
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_XjlMge5vEfGi56NQyCG7eg" x="-13" y="10"/>
           </children>
           <styles xmi:type="notation:ConnectorStyle" xmi:id="_XjlMee5vEfGi56NQyCG7eg" routing="Tree"/>
           <styles xmi:type="notation:FontStyle" xmi:id="_XjlMeu5vEfGi56NQyCG7eg" fontName="Segoe UI" fontHeight="8"/>
-          <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_XjlMe-5vEfGi56NQyCG7eg" points="[0, 0, 0, 0]$[0, 0, 0, 0]"/>
+          <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_XjlMe-5vEfGi56NQyCG7eg" points="[-1, -49, 154, 271]$[-1, -243, 154, 77]$[-154, -243, 1, 77]$[-154, -271, 1, 49]"/>
           <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_XjlzgO5vEfGi56NQyCG7eg" id="(0.5,0.5)"/>
           <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_Xjlzge5vEfGi56NQyCG7eg" id="(0.5,0.5)"/>
         </edges>
