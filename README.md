@@ -9,6 +9,7 @@ Course project for CMP453 Software Development.
 ## Submission 2: DSL implementation and digital twin prototype
 
 - [Submission 2 project ZIP](https://github.com/baturalpoz06/cmp453/blob/main/cmp453-group16-submission2.zip)
+- [Live demo guide (Turkish)](demo/REHBER.md) | Extract the ZIP and double-click [DEMO.cmd](DEMO.cmd) on Windows. Use JDK 21+ and an internet connection for the first build. Run `.\DEMO.cmd --auto` for a non-interactive rehearsal.
 - [DSL and simulator project](cmp453.classroom.dsl) (Xtext grammar over the Submission 1 metamodel, validation, simulator)
 - [How to build and run](cmp453.classroom.dsl/README.md)
 - [Technical documentation](submission2-docs/technical.md) and [report (PDF)](submission2-docs/report.pdf)
