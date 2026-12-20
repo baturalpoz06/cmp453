@@ -48,8 +48,8 @@ goto :end
 echo [STOP] Install JDK 21 or newer. Check JAVA_HOME, java -version and javac -version.
 goto :end
 :failed
-echo [STOP] See the error above and demo\REHBER.md. To rebuild run DEMO.cmd --rebuild.
+echo [STOP] See the error above and demo\GUIDE.md. To rebuild run DEMO.cmd --rebuild.
 :end
 popd
-if not defined mode pause
+if not defined mode set /p "finish=Press Enter to close..."
 exit /b %rc%
