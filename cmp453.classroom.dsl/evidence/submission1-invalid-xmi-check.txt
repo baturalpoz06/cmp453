@@ -1,0 +1,8 @@
+> java -jar target/classroom-twin.jar validate-xmi ../cmp453.classroom/examples/eng-101-invalid.xmi
+ERROR   eng-101-invalid.xmi [ocl DC-03] The 'DC03_UniqueEquipmentIdentifiers' constraint is violated on 'Classroom ENG-101'
+ERROR   eng-101-invalid.xmi [ocl DC-09] The 'DC09_NoConflictingCourses' constraint is violated on 'Classroom ENG-101'
+ERROR   eng-101-invalid.xmi [ocl DC-10] The 'DC10_EnrollmentWithinCapacity' constraint is violated on 'Classroom ENG-101'
+ERROR   eng-101-invalid.xmi [ocl DC-08] The 'DC08_StartBeforeEnd' constraint is violated on 'ScheduleEntry CENG302 TUESDAY 11:00-10:50 in ENG-101'
+ERROR   eng-101-invalid.xmi [ocl DC-15] The 'DC15_PositiveSimulationParameters' constraint is violated on 'Simulation of ENG-101'
+eng-101-invalid.xmi: INVALID (5 error(s), 0 warning(s))
+[exit code 1]

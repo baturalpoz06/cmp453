@@ -1,0 +1,27 @@
+CMP453 Group 16 | Eclipse import and build check | 20 December 2026
+
+Environment: Eclipse 4.41, Maven Integration for Eclipse (m2e 2.8.0), JDK 25.
+The DSL project compiles for Java 21. The original Ecore project targets JavaSE-25.
+
+Method
+Extract the project into a clean directory. Keep both projects side by side.
+Import cmp453.classroom using the Eclipse Resources project description.
+Import cmp453.classroom.dsl/pom.xml using m2e IProjectConfigurationManager.importProjects.
+Run a full workspace build followed by an incremental build. Inspect problem markers
+and check for target/classes/edu/hacettepe/cmp453/group16/twin/Main.class.
+
+Results
+cmp453.classroom       0 errors, 2 warnings
+cmp453.classroom.dsl   0 errors, 1 warning
+Maven and Java natures present on the DSL project. Main.class generated.
+
+The first two warnings concern the original project's missing build.properties
+and Automatic-Module-Name. The DSL warning concerns the resource directory
+../cmp453.classroom/model. This path intentionally references the original Ecore.
+Keep the two projects together so Maven can package that resource.
+
+Scope
+The check used Eclipse APIs in a separate headless workspace. The Eclipse GUI
+wizard was not exercised. Workbench UI services are unavailable in this mode.
+The CLI tests and the independent Eclipse OCL validation are documented separately.
+

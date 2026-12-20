@@ -1,0 +1,20 @@
+{
+  "description": "ENG-101 with faulty occupancy readings (runtime constraint DC-11)",
+  "classroom": "ENG-101",
+  "initialState": {
+    "occupancy": 0,
+    "temperature": 24.0,
+    "illuminance": 450,
+    "equipment": {
+      "L1": { "state": "ACTIVE" },
+      "AC1": { "state": "INACTIVE", "mode": "OFF" }
+    }
+  },
+  "events": [
+    { "time": "09:00", "measurement": "OCCUPANCY", "value": 95, "description": "The class begins" },
+    { "time": "09:20", "measurement": "OCCUPANCY", "value": 130, "description": "Faulty reading above capacity 120" },
+    { "time": "09:30", "measurement": "OCCUPANCY", "value": -3, "description": "Faulty negative reading" },
+    { "time": "09:40", "measurement": "OCCUPANCY", "value": 100.5, "description": "Faulty non-integer reading" },
+    { "time": "09:50", "measurement": "OCCUPANCY", "value": 120, "description": "Exactly at capacity (valid)" }
+  ]
+}

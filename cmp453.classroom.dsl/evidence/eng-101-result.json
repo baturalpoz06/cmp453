@@ -1,0 +1,1188 @@
+{
+  "model": "eng-101.twin",
+  "scenario": "eng-101.json",
+  "simulation": {
+    "classroom": "ENG-101",
+    "capacity": 120,
+    "start": "MON 09:00",
+    "end": "MON 11:00",
+    "durationMinutes": 120,
+    "stepMinutes": 5,
+    "sensors": [
+      {
+        "id": "OS1",
+        "kind": "OCCUPANCY",
+        "intervalMinutes": 5
+      },
+      {
+        "id": "TS1",
+        "kind": "TEMPERATURE",
+        "intervalMinutes": 5
+      },
+      {
+        "id": "IS1",
+        "kind": "ILLUMINANCE",
+        "intervalMinutes": 5
+      }
+    ],
+    "rules": [
+      "Automatic Lighting Control",
+      "Temperature Control",
+      "Classroom Capacity Warning"
+    ]
+  },
+  "log": [
+    {
+      "time": "MON 09:00",
+      "minute": 540,
+      "type": "INIT",
+      "text": "ENG-101.P1 (Projector) state ACTIVE [scenario]",
+      "data": {
+        "device": "ENG-101.P1",
+        "state": "ACTIVE",
+        "mode": null
+      }
+    },
+    {
+      "time": "MON 09:00",
+      "minute": 540,
+      "type": "INIT",
+      "text": "ENG-101.L1 (Light) state ACTIVE [scenario]",
+      "data": {
+        "device": "ENG-101.L1",
+        "state": "ACTIVE",
+        "mode": null
+      }
+    },
+    {
+      "time": "MON 09:00",
+      "minute": 540,
+      "type": "INIT",
+      "text": "ENG-101.AC1 (Hvac) state INACTIVE [scenario], mode OFF [scenario]",
+      "data": {
+        "device": "ENG-101.AC1",
+        "state": "INACTIVE",
+        "mode": "OFF"
+      }
+    },
+    {
+      "time": "MON 09:00",
+      "minute": 540,
+      "type": "INIT",
+      "text": "occupancy = 0",
+      "data": {
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "MON 09:00",
+      "minute": 540,
+      "type": "INIT",
+      "text": "temperature = 24",
+      "data": {
+        "measurement": "TEMPERATURE",
+        "value": 24.0
+      }
+    },
+    {
+      "time": "MON 09:00",
+      "minute": 540,
+      "type": "INIT",
+      "text": "illuminance = 450",
+      "data": {
+        "measurement": "ILLUMINANCE",
+        "value": 450.0
+      }
+    },
+    {
+      "time": "MON 09:00",
+      "minute": 540,
+      "type": "EVENT",
+      "text": "environment occupancy 0 -> 95 (The class begins)",
+      "data": {
+        "measurement": "OCCUPANCY",
+        "value": 95.0
+      }
+    },
+    {
+      "time": "MON 09:00",
+      "minute": 540,
+      "type": "READING",
+      "text": "ENG-101.OS1 OCCUPANCY = 95",
+      "data": {
+        "sensor": "ENG-101.OS1",
+        "measurement": "OCCUPANCY",
+        "value": 95.0
+      }
+    },
+    {
+      "time": "MON 09:00",
+      "minute": 540,
+      "type": "STATE",
+      "text": "ENG-101 occupancy 0 -> 95",
+      "data": {
+        "measurement": "OCCUPANCY",
+        "old": 0.0,
+        "new": 95.0
+      }
+    },
+    {
+      "time": "MON 09:00",
+      "minute": 540,
+      "type": "READING",
+      "text": "ENG-101.TS1 TEMPERATURE = 24",
+      "data": {
+        "sensor": "ENG-101.TS1",
+        "measurement": "TEMPERATURE",
+        "value": 24.0
+      }
+    },
+    {
+      "time": "MON 09:00",
+      "minute": 540,
+      "type": "READING",
+      "text": "ENG-101.IS1 ILLUMINANCE = 450",
+      "data": {
+        "sensor": "ENG-101.IS1",
+        "measurement": "ILLUMINANCE",
+        "value": 450.0
+      }
+    },
+    {
+      "time": "MON 09:05",
+      "minute": 545,
+      "type": "READING",
+      "text": "ENG-101.OS1 OCCUPANCY = 95",
+      "data": {
+        "sensor": "ENG-101.OS1",
+        "measurement": "OCCUPANCY",
+        "value": 95.0
+      }
+    },
+    {
+      "time": "MON 09:05",
+      "minute": 545,
+      "type": "READING",
+      "text": "ENG-101.TS1 TEMPERATURE = 24",
+      "data": {
+        "sensor": "ENG-101.TS1",
+        "measurement": "TEMPERATURE",
+        "value": 24.0
+      }
+    },
+    {
+      "time": "MON 09:05",
+      "minute": 545,
+      "type": "READING",
+      "text": "ENG-101.IS1 ILLUMINANCE = 450",
+      "data": {
+        "sensor": "ENG-101.IS1",
+        "measurement": "ILLUMINANCE",
+        "value": 450.0
+      }
+    },
+    {
+      "time": "MON 09:10",
+      "minute": 550,
+      "type": "READING",
+      "text": "ENG-101.OS1 OCCUPANCY = 95",
+      "data": {
+        "sensor": "ENG-101.OS1",
+        "measurement": "OCCUPANCY",
+        "value": 95.0
+      }
+    },
+    {
+      "time": "MON 09:10",
+      "minute": 550,
+      "type": "READING",
+      "text": "ENG-101.TS1 TEMPERATURE = 24",
+      "data": {
+        "sensor": "ENG-101.TS1",
+        "measurement": "TEMPERATURE",
+        "value": 24.0
+      }
+    },
+    {
+      "time": "MON 09:10",
+      "minute": 550,
+      "type": "READING",
+      "text": "ENG-101.IS1 ILLUMINANCE = 450",
+      "data": {
+        "sensor": "ENG-101.IS1",
+        "measurement": "ILLUMINANCE",
+        "value": 450.0
+      }
+    },
+    {
+      "time": "MON 09:15",
+      "minute": 555,
+      "type": "READING",
+      "text": "ENG-101.OS1 OCCUPANCY = 95",
+      "data": {
+        "sensor": "ENG-101.OS1",
+        "measurement": "OCCUPANCY",
+        "value": 95.0
+      }
+    },
+    {
+      "time": "MON 09:15",
+      "minute": 555,
+      "type": "READING",
+      "text": "ENG-101.TS1 TEMPERATURE = 24",
+      "data": {
+        "sensor": "ENG-101.TS1",
+        "measurement": "TEMPERATURE",
+        "value": 24.0
+      }
+    },
+    {
+      "time": "MON 09:15",
+      "minute": 555,
+      "type": "READING",
+      "text": "ENG-101.IS1 ILLUMINANCE = 450",
+      "data": {
+        "sensor": "ENG-101.IS1",
+        "measurement": "ILLUMINANCE",
+        "value": 450.0
+      }
+    },
+    {
+      "time": "MON 09:20",
+      "minute": 560,
+      "type": "READING",
+      "text": "ENG-101.OS1 OCCUPANCY = 95",
+      "data": {
+        "sensor": "ENG-101.OS1",
+        "measurement": "OCCUPANCY",
+        "value": 95.0
+      }
+    },
+    {
+      "time": "MON 09:20",
+      "minute": 560,
+      "type": "READING",
+      "text": "ENG-101.TS1 TEMPERATURE = 24",
+      "data": {
+        "sensor": "ENG-101.TS1",
+        "measurement": "TEMPERATURE",
+        "value": 24.0
+      }
+    },
+    {
+      "time": "MON 09:20",
+      "minute": 560,
+      "type": "READING",
+      "text": "ENG-101.IS1 ILLUMINANCE = 450",
+      "data": {
+        "sensor": "ENG-101.IS1",
+        "measurement": "ILLUMINANCE",
+        "value": 450.0
+      }
+    },
+    {
+      "time": "MON 09:25",
+      "minute": 565,
+      "type": "READING",
+      "text": "ENG-101.OS1 OCCUPANCY = 95",
+      "data": {
+        "sensor": "ENG-101.OS1",
+        "measurement": "OCCUPANCY",
+        "value": 95.0
+      }
+    },
+    {
+      "time": "MON 09:25",
+      "minute": 565,
+      "type": "READING",
+      "text": "ENG-101.TS1 TEMPERATURE = 24",
+      "data": {
+        "sensor": "ENG-101.TS1",
+        "measurement": "TEMPERATURE",
+        "value": 24.0
+      }
+    },
+    {
+      "time": "MON 09:25",
+      "minute": 565,
+      "type": "READING",
+      "text": "ENG-101.IS1 ILLUMINANCE = 450",
+      "data": {
+        "sensor": "ENG-101.IS1",
+        "measurement": "ILLUMINANCE",
+        "value": 450.0
+      }
+    },
+    {
+      "time": "MON 09:30",
+      "minute": 570,
+      "type": "EVENT",
+      "text": "environment temperature 24 -> 27 (Classroom temperature increases)",
+      "data": {
+        "measurement": "TEMPERATURE",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "MON 09:30",
+      "minute": 570,
+      "type": "READING",
+      "text": "ENG-101.OS1 OCCUPANCY = 95",
+      "data": {
+        "sensor": "ENG-101.OS1",
+        "measurement": "OCCUPANCY",
+        "value": 95.0
+      }
+    },
+    {
+      "time": "MON 09:30",
+      "minute": 570,
+      "type": "READING",
+      "text": "ENG-101.TS1 TEMPERATURE = 27",
+      "data": {
+        "sensor": "ENG-101.TS1",
+        "measurement": "TEMPERATURE",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "MON 09:30",
+      "minute": 570,
+      "type": "STATE",
+      "text": "ENG-101 temperature 24 -> 27",
+      "data": {
+        "measurement": "TEMPERATURE",
+        "old": 24.0,
+        "new": 27.0
+      }
+    },
+    {
+      "time": "MON 09:30",
+      "minute": 570,
+      "type": "READING",
+      "text": "ENG-101.IS1 ILLUMINANCE = 450",
+      "data": {
+        "sensor": "ENG-101.IS1",
+        "measurement": "ILLUMINANCE",
+        "value": 450.0
+      }
+    },
+    {
+      "time": "MON 09:30",
+      "minute": 570,
+      "type": "RULE",
+      "text": "'Temperature Control' triggered: occupancy 95 > 0 AND temperature 27 > 26",
+      "data": {
+        "rule": "Temperature Control",
+        "event": "triggered"
+      }
+    },
+    {
+      "time": "MON 09:30",
+      "minute": 570,
+      "type": "ACTION",
+      "text": "SetMode ENG-101.AC1 COOLING (rule 'Temperature Control')",
+      "data": {
+        "action": "SetMode",
+        "target": "ENG-101.AC1",
+        "mode": "COOLING",
+        "rule": "Temperature Control"
+      }
+    },
+    {
+      "time": "MON 09:30",
+      "minute": 570,
+      "type": "STATE",
+      "text": "ENG-101.AC1 state INACTIVE -> ACTIVE, mode OFF -> COOLING",
+      "data": {
+        "device": "ENG-101.AC1",
+        "oldState": "INACTIVE",
+        "newState": "ACTIVE",
+        "oldMode": "OFF",
+        "newMode": "COOLING"
+      }
+    },
+    {
+      "time": "MON 09:35",
+      "minute": 575,
+      "type": "READING",
+      "text": "ENG-101.OS1 OCCUPANCY = 95",
+      "data": {
+        "sensor": "ENG-101.OS1",
+        "measurement": "OCCUPANCY",
+        "value": 95.0
+      }
+    },
+    {
+      "time": "MON 09:35",
+      "minute": 575,
+      "type": "READING",
+      "text": "ENG-101.TS1 TEMPERATURE = 27",
+      "data": {
+        "sensor": "ENG-101.TS1",
+        "measurement": "TEMPERATURE",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "MON 09:35",
+      "minute": 575,
+      "type": "READING",
+      "text": "ENG-101.IS1 ILLUMINANCE = 450",
+      "data": {
+        "sensor": "ENG-101.IS1",
+        "measurement": "ILLUMINANCE",
+        "value": 450.0
+      }
+    },
+    {
+      "time": "MON 09:40",
+      "minute": 580,
+      "type": "READING",
+      "text": "ENG-101.OS1 OCCUPANCY = 95",
+      "data": {
+        "sensor": "ENG-101.OS1",
+        "measurement": "OCCUPANCY",
+        "value": 95.0
+      }
+    },
+    {
+      "time": "MON 09:40",
+      "minute": 580,
+      "type": "READING",
+      "text": "ENG-101.TS1 TEMPERATURE = 27",
+      "data": {
+        "sensor": "ENG-101.TS1",
+        "measurement": "TEMPERATURE",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "MON 09:40",
+      "minute": 580,
+      "type": "READING",
+      "text": "ENG-101.IS1 ILLUMINANCE = 450",
+      "data": {
+        "sensor": "ENG-101.IS1",
+        "measurement": "ILLUMINANCE",
+        "value": 450.0
+      }
+    },
+    {
+      "time": "MON 09:45",
+      "minute": 585,
+      "type": "READING",
+      "text": "ENG-101.OS1 OCCUPANCY = 95",
+      "data": {
+        "sensor": "ENG-101.OS1",
+        "measurement": "OCCUPANCY",
+        "value": 95.0
+      }
+    },
+    {
+      "time": "MON 09:45",
+      "minute": 585,
+      "type": "READING",
+      "text": "ENG-101.TS1 TEMPERATURE = 27",
+      "data": {
+        "sensor": "ENG-101.TS1",
+        "measurement": "TEMPERATURE",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "MON 09:45",
+      "minute": 585,
+      "type": "READING",
+      "text": "ENG-101.IS1 ILLUMINANCE = 450",
+      "data": {
+        "sensor": "ENG-101.IS1",
+        "measurement": "ILLUMINANCE",
+        "value": 450.0
+      }
+    },
+    {
+      "time": "MON 09:50",
+      "minute": 590,
+      "type": "READING",
+      "text": "ENG-101.OS1 OCCUPANCY = 95",
+      "data": {
+        "sensor": "ENG-101.OS1",
+        "measurement": "OCCUPANCY",
+        "value": 95.0
+      }
+    },
+    {
+      "time": "MON 09:50",
+      "minute": 590,
+      "type": "READING",
+      "text": "ENG-101.TS1 TEMPERATURE = 27",
+      "data": {
+        "sensor": "ENG-101.TS1",
+        "measurement": "TEMPERATURE",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "MON 09:50",
+      "minute": 590,
+      "type": "READING",
+      "text": "ENG-101.IS1 ILLUMINANCE = 450",
+      "data": {
+        "sensor": "ENG-101.IS1",
+        "measurement": "ILLUMINANCE",
+        "value": 450.0
+      }
+    },
+    {
+      "time": "MON 09:55",
+      "minute": 595,
+      "type": "READING",
+      "text": "ENG-101.OS1 OCCUPANCY = 95",
+      "data": {
+        "sensor": "ENG-101.OS1",
+        "measurement": "OCCUPANCY",
+        "value": 95.0
+      }
+    },
+    {
+      "time": "MON 09:55",
+      "minute": 595,
+      "type": "READING",
+      "text": "ENG-101.TS1 TEMPERATURE = 27",
+      "data": {
+        "sensor": "ENG-101.TS1",
+        "measurement": "TEMPERATURE",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "MON 09:55",
+      "minute": 595,
+      "type": "READING",
+      "text": "ENG-101.IS1 ILLUMINANCE = 450",
+      "data": {
+        "sensor": "ENG-101.IS1",
+        "measurement": "ILLUMINANCE",
+        "value": 450.0
+      }
+    },
+    {
+      "time": "MON 10:00",
+      "minute": 600,
+      "type": "EVENT",
+      "text": "environment occupancy 95 -> 110 (Actual occupancy increases)",
+      "data": {
+        "measurement": "OCCUPANCY",
+        "value": 110.0
+      }
+    },
+    {
+      "time": "MON 10:00",
+      "minute": 600,
+      "type": "READING",
+      "text": "ENG-101.OS1 OCCUPANCY = 110",
+      "data": {
+        "sensor": "ENG-101.OS1",
+        "measurement": "OCCUPANCY",
+        "value": 110.0
+      }
+    },
+    {
+      "time": "MON 10:00",
+      "minute": 600,
+      "type": "STATE",
+      "text": "ENG-101 occupancy 95 -> 110",
+      "data": {
+        "measurement": "OCCUPANCY",
+        "old": 95.0,
+        "new": 110.0
+      }
+    },
+    {
+      "time": "MON 10:00",
+      "minute": 600,
+      "type": "READING",
+      "text": "ENG-101.TS1 TEMPERATURE = 27",
+      "data": {
+        "sensor": "ENG-101.TS1",
+        "measurement": "TEMPERATURE",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "MON 10:00",
+      "minute": 600,
+      "type": "READING",
+      "text": "ENG-101.IS1 ILLUMINANCE = 450",
+      "data": {
+        "sensor": "ENG-101.IS1",
+        "measurement": "ILLUMINANCE",
+        "value": 450.0
+      }
+    },
+    {
+      "time": "MON 10:00",
+      "minute": 600,
+      "type": "RULE",
+      "text": "'Classroom Capacity Warning' triggered: occupancy 110 > 90% of capacity (108)",
+      "data": {
+        "rule": "Classroom Capacity Warning",
+        "event": "triggered"
+      }
+    },
+    {
+      "time": "MON 10:00",
+      "minute": 600,
+      "type": "NOTIFY",
+      "text": "[ENG-101] Classroom occupancy is approaching the capacity limit. (rule 'Classroom Capacity Warning')",
+      "data": {
+        "action": "Notify",
+        "message": "Classroom occupancy is approaching the capacity limit.",
+        "rule": "Classroom Capacity Warning",
+        "classroom": "ENG-101"
+      }
+    },
+    {
+      "time": "MON 10:05",
+      "minute": 605,
+      "type": "READING",
+      "text": "ENG-101.OS1 OCCUPANCY = 110",
+      "data": {
+        "sensor": "ENG-101.OS1",
+        "measurement": "OCCUPANCY",
+        "value": 110.0
+      }
+    },
+    {
+      "time": "MON 10:05",
+      "minute": 605,
+      "type": "READING",
+      "text": "ENG-101.TS1 TEMPERATURE = 27",
+      "data": {
+        "sensor": "ENG-101.TS1",
+        "measurement": "TEMPERATURE",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "MON 10:05",
+      "minute": 605,
+      "type": "READING",
+      "text": "ENG-101.IS1 ILLUMINANCE = 450",
+      "data": {
+        "sensor": "ENG-101.IS1",
+        "measurement": "ILLUMINANCE",
+        "value": 450.0
+      }
+    },
+    {
+      "time": "MON 10:10",
+      "minute": 610,
+      "type": "READING",
+      "text": "ENG-101.OS1 OCCUPANCY = 110",
+      "data": {
+        "sensor": "ENG-101.OS1",
+        "measurement": "OCCUPANCY",
+        "value": 110.0
+      }
+    },
+    {
+      "time": "MON 10:10",
+      "minute": 610,
+      "type": "READING",
+      "text": "ENG-101.TS1 TEMPERATURE = 27",
+      "data": {
+        "sensor": "ENG-101.TS1",
+        "measurement": "TEMPERATURE",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "MON 10:10",
+      "minute": 610,
+      "type": "READING",
+      "text": "ENG-101.IS1 ILLUMINANCE = 450",
+      "data": {
+        "sensor": "ENG-101.IS1",
+        "measurement": "ILLUMINANCE",
+        "value": 450.0
+      }
+    },
+    {
+      "time": "MON 10:15",
+      "minute": 615,
+      "type": "READING",
+      "text": "ENG-101.OS1 OCCUPANCY = 110",
+      "data": {
+        "sensor": "ENG-101.OS1",
+        "measurement": "OCCUPANCY",
+        "value": 110.0
+      }
+    },
+    {
+      "time": "MON 10:15",
+      "minute": 615,
+      "type": "READING",
+      "text": "ENG-101.TS1 TEMPERATURE = 27",
+      "data": {
+        "sensor": "ENG-101.TS1",
+        "measurement": "TEMPERATURE",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "MON 10:15",
+      "minute": 615,
+      "type": "READING",
+      "text": "ENG-101.IS1 ILLUMINANCE = 450",
+      "data": {
+        "sensor": "ENG-101.IS1",
+        "measurement": "ILLUMINANCE",
+        "value": 450.0
+      }
+    },
+    {
+      "time": "MON 10:20",
+      "minute": 620,
+      "type": "READING",
+      "text": "ENG-101.OS1 OCCUPANCY = 110",
+      "data": {
+        "sensor": "ENG-101.OS1",
+        "measurement": "OCCUPANCY",
+        "value": 110.0
+      }
+    },
+    {
+      "time": "MON 10:20",
+      "minute": 620,
+      "type": "READING",
+      "text": "ENG-101.TS1 TEMPERATURE = 27",
+      "data": {
+        "sensor": "ENG-101.TS1",
+        "measurement": "TEMPERATURE",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "MON 10:20",
+      "minute": 620,
+      "type": "READING",
+      "text": "ENG-101.IS1 ILLUMINANCE = 450",
+      "data": {
+        "sensor": "ENG-101.IS1",
+        "measurement": "ILLUMINANCE",
+        "value": 450.0
+      }
+    },
+    {
+      "time": "MON 10:25",
+      "minute": 625,
+      "type": "READING",
+      "text": "ENG-101.OS1 OCCUPANCY = 110",
+      "data": {
+        "sensor": "ENG-101.OS1",
+        "measurement": "OCCUPANCY",
+        "value": 110.0
+      }
+    },
+    {
+      "time": "MON 10:25",
+      "minute": 625,
+      "type": "READING",
+      "text": "ENG-101.TS1 TEMPERATURE = 27",
+      "data": {
+        "sensor": "ENG-101.TS1",
+        "measurement": "TEMPERATURE",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "MON 10:25",
+      "minute": 625,
+      "type": "READING",
+      "text": "ENG-101.IS1 ILLUMINANCE = 450",
+      "data": {
+        "sensor": "ENG-101.IS1",
+        "measurement": "ILLUMINANCE",
+        "value": 450.0
+      }
+    },
+    {
+      "time": "MON 10:30",
+      "minute": 630,
+      "type": "EVENT",
+      "text": "environment occupancy 110 -> 0 (All students leave the classroom)",
+      "data": {
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "MON 10:30",
+      "minute": 630,
+      "type": "READING",
+      "text": "ENG-101.OS1 OCCUPANCY = 0",
+      "data": {
+        "sensor": "ENG-101.OS1",
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "MON 10:30",
+      "minute": 630,
+      "type": "STATE",
+      "text": "ENG-101 occupancy 110 -> 0",
+      "data": {
+        "measurement": "OCCUPANCY",
+        "old": 110.0,
+        "new": 0.0
+      }
+    },
+    {
+      "time": "MON 10:30",
+      "minute": 630,
+      "type": "READING",
+      "text": "ENG-101.TS1 TEMPERATURE = 27",
+      "data": {
+        "sensor": "ENG-101.TS1",
+        "measurement": "TEMPERATURE",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "MON 10:30",
+      "minute": 630,
+      "type": "READING",
+      "text": "ENG-101.IS1 ILLUMINANCE = 450",
+      "data": {
+        "sensor": "ENG-101.IS1",
+        "measurement": "ILLUMINANCE",
+        "value": 450.0
+      }
+    },
+    {
+      "time": "MON 10:30",
+      "minute": 630,
+      "type": "TIMER",
+      "text": "'Automatic Lighting Control': [occupancy = 0] became true; must hold for 10 min (until MON 10:40)",
+      "data": {
+        "rule": "Automatic Lighting Control",
+        "elapsed": 0,
+        "required": 10
+      }
+    },
+    {
+      "time": "MON 10:30",
+      "minute": 630,
+      "type": "REARM",
+      "text": "'Temperature Control' conditions no longer hold (occupancy 0 > 0 AND temperature 27 > 26); rule re-armed",
+      "data": {
+        "rule": "Temperature Control",
+        "event": "rearmed"
+      }
+    },
+    {
+      "time": "MON 10:30",
+      "minute": 630,
+      "type": "REARM",
+      "text": "'Classroom Capacity Warning' conditions no longer hold (occupancy 0 > 90% of capacity (108)); rule re-armed",
+      "data": {
+        "rule": "Classroom Capacity Warning",
+        "event": "rearmed"
+      }
+    },
+    {
+      "time": "MON 10:35",
+      "minute": 635,
+      "type": "READING",
+      "text": "ENG-101.OS1 OCCUPANCY = 0",
+      "data": {
+        "sensor": "ENG-101.OS1",
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "MON 10:35",
+      "minute": 635,
+      "type": "READING",
+      "text": "ENG-101.TS1 TEMPERATURE = 27",
+      "data": {
+        "sensor": "ENG-101.TS1",
+        "measurement": "TEMPERATURE",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "MON 10:35",
+      "minute": 635,
+      "type": "READING",
+      "text": "ENG-101.IS1 ILLUMINANCE = 450",
+      "data": {
+        "sensor": "ENG-101.IS1",
+        "measurement": "ILLUMINANCE",
+        "value": 450.0
+      }
+    },
+    {
+      "time": "MON 10:35",
+      "minute": 635,
+      "type": "TIMER",
+      "text": "'Automatic Lighting Control': [occupancy = 0] true for 5/10 min",
+      "data": {
+        "rule": "Automatic Lighting Control",
+        "elapsed": 5,
+        "required": 10
+      }
+    },
+    {
+      "time": "MON 10:40",
+      "minute": 640,
+      "type": "READING",
+      "text": "ENG-101.OS1 OCCUPANCY = 0",
+      "data": {
+        "sensor": "ENG-101.OS1",
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "MON 10:40",
+      "minute": 640,
+      "type": "READING",
+      "text": "ENG-101.TS1 TEMPERATURE = 27",
+      "data": {
+        "sensor": "ENG-101.TS1",
+        "measurement": "TEMPERATURE",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "MON 10:40",
+      "minute": 640,
+      "type": "READING",
+      "text": "ENG-101.IS1 ILLUMINANCE = 450",
+      "data": {
+        "sensor": "ENG-101.IS1",
+        "measurement": "ILLUMINANCE",
+        "value": 450.0
+      }
+    },
+    {
+      "time": "MON 10:40",
+      "minute": 640,
+      "type": "TIMER",
+      "text": "'Automatic Lighting Control': [occupancy = 0] has held for 10 min since MON 10:30 -> temporal condition satisfied",
+      "data": {
+        "rule": "Automatic Lighting Control",
+        "elapsed": 10,
+        "required": 10
+      }
+    },
+    {
+      "time": "MON 10:40",
+      "minute": 640,
+      "type": "RULE",
+      "text": "'Automatic Lighting Control' triggered: (occupancy 0 = 0) for 10 min [since MON 10:30]",
+      "data": {
+        "rule": "Automatic Lighting Control",
+        "event": "triggered"
+      }
+    },
+    {
+      "time": "MON 10:40",
+      "minute": 640,
+      "type": "ACTION",
+      "text": "TurnOff ENG-101.L1 (rule 'Automatic Lighting Control')",
+      "data": {
+        "action": "TurnOff",
+        "target": "ENG-101.L1",
+        "rule": "Automatic Lighting Control"
+      }
+    },
+    {
+      "time": "MON 10:40",
+      "minute": 640,
+      "type": "STATE",
+      "text": "ENG-101.L1 state ACTIVE -> INACTIVE",
+      "data": {
+        "device": "ENG-101.L1",
+        "oldState": "ACTIVE",
+        "newState": "INACTIVE",
+        "oldMode": null,
+        "newMode": null
+      }
+    },
+    {
+      "time": "MON 10:45",
+      "minute": 645,
+      "type": "READING",
+      "text": "ENG-101.OS1 OCCUPANCY = 0",
+      "data": {
+        "sensor": "ENG-101.OS1",
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "MON 10:45",
+      "minute": 645,
+      "type": "READING",
+      "text": "ENG-101.TS1 TEMPERATURE = 27",
+      "data": {
+        "sensor": "ENG-101.TS1",
+        "measurement": "TEMPERATURE",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "MON 10:45",
+      "minute": 645,
+      "type": "READING",
+      "text": "ENG-101.IS1 ILLUMINANCE = 450",
+      "data": {
+        "sensor": "ENG-101.IS1",
+        "measurement": "ILLUMINANCE",
+        "value": 450.0
+      }
+    },
+    {
+      "time": "MON 10:50",
+      "minute": 650,
+      "type": "READING",
+      "text": "ENG-101.OS1 OCCUPANCY = 0",
+      "data": {
+        "sensor": "ENG-101.OS1",
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "MON 10:50",
+      "minute": 650,
+      "type": "READING",
+      "text": "ENG-101.TS1 TEMPERATURE = 27",
+      "data": {
+        "sensor": "ENG-101.TS1",
+        "measurement": "TEMPERATURE",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "MON 10:50",
+      "minute": 650,
+      "type": "READING",
+      "text": "ENG-101.IS1 ILLUMINANCE = 450",
+      "data": {
+        "sensor": "ENG-101.IS1",
+        "measurement": "ILLUMINANCE",
+        "value": 450.0
+      }
+    },
+    {
+      "time": "MON 10:55",
+      "minute": 655,
+      "type": "READING",
+      "text": "ENG-101.OS1 OCCUPANCY = 0",
+      "data": {
+        "sensor": "ENG-101.OS1",
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "MON 10:55",
+      "minute": 655,
+      "type": "READING",
+      "text": "ENG-101.TS1 TEMPERATURE = 27",
+      "data": {
+        "sensor": "ENG-101.TS1",
+        "measurement": "TEMPERATURE",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "MON 10:55",
+      "minute": 655,
+      "type": "READING",
+      "text": "ENG-101.IS1 ILLUMINANCE = 450",
+      "data": {
+        "sensor": "ENG-101.IS1",
+        "measurement": "ILLUMINANCE",
+        "value": 450.0
+      }
+    },
+    {
+      "time": "MON 11:00",
+      "minute": 660,
+      "type": "READING",
+      "text": "ENG-101.OS1 OCCUPANCY = 0",
+      "data": {
+        "sensor": "ENG-101.OS1",
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "MON 11:00",
+      "minute": 660,
+      "type": "READING",
+      "text": "ENG-101.TS1 TEMPERATURE = 27",
+      "data": {
+        "sensor": "ENG-101.TS1",
+        "measurement": "TEMPERATURE",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "MON 11:00",
+      "minute": 660,
+      "type": "READING",
+      "text": "ENG-101.IS1 ILLUMINANCE = 450",
+      "data": {
+        "sensor": "ENG-101.IS1",
+        "measurement": "ILLUMINANCE",
+        "value": 450.0
+      }
+    }
+  ],
+  "summary": {
+    "readings": 75,
+    "stateChanges": 6,
+    "rulesTriggered": 3,
+    "actionsExecuted": 3,
+    "notifications": 1,
+    "rulesRearmed": 2,
+    "dc11Violations": 0
+  },
+  "finalState": {
+    "time": "MON 11:00",
+    "classroom": "ENG-101",
+    "measurements": {
+      "occupancy": 0.0,
+      "temperature": 27.0,
+      "illuminance": 450.0
+    },
+    "equipment": {
+      "P1": {
+        "type": "Projector",
+        "state": "ACTIVE"
+      },
+      "L1": {
+        "type": "Light",
+        "state": "INACTIVE"
+      },
+      "AC1": {
+        "type": "Hvac",
+        "state": "ACTIVE",
+        "mode": "COOLING"
+      }
+    },
+    "notifications": [
+      "Classroom occupancy is approaching the capacity limit."
+    ]
+  }
+}

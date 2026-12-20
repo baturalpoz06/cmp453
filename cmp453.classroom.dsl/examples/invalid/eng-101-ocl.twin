@@ -1,0 +1,82 @@
+// Deliberately broken copy of eng-101.twin.
+// Every reference resolves, so the file parses and links; the errors come from the
+// multiplicities and the original OCL invariants of the Submission 1 metamodel.
+// Expected violation per line is given in the comment.
+notification service
+
+classroom ENG-101 "Engineering Building ENG-101" {
+	capacity 120
+	floor 1
+
+	projector P1
+	light L1
+	light L1                                  // DC-03 duplicate equipment identifier
+	hvac AC1
+
+	occupancy sensor OS1 every 5 min
+	temperature sensor OS1 every 5 min        // DC-04 duplicate sensor identifier
+	illuminance sensor IS1 every 0 min        // PositiveMeasurementInterval (OR-01)
+
+	schedule CENG301 on Monday from 09:00 to 11:00
+	schedule CENG302 on Monday from 10:00 to 12:00   // DC-09 overlaps CENG301; DC-10 150 > 120
+	schedule CENG303 on Tuesday from 14:00 to 13:00  // DC-08 start is not before end
+	schedule CENG303 on Friday from 23:00 to 24:30   // MinutesWithinScheduleDay (end > 24:00)
+}
+
+classroom ENG-102 "Seminar room" {
+	capacity 0                                // DC-02 capacity must be positive
+	floor 1
+	light L9
+}
+
+classroom "" "Unnamed room" {                 // DC-01 empty classroom identifier
+	capacity 10
+	floor 0
+}
+
+classroom LAB-1 "Lab" { capacity 20 floor 2 }
+classroom LAB-1 "Lab copy" { capacity 20 floor 2 }   // DC-01 duplicate classroom identifier
+
+course CENG301 "Software Engineering" students 95
+course CENG302 "Compilers" students 150
+course CENG303 "Databases" students -5     // NonnegativeEnrollment
+
+rule "Automatic Lighting Control" in ENG-101 {
+	when occupancy = 0 for 0 min              // PositiveConditionDuration (OR-05)
+	then turn off L1
+}
+
+rule "Temperature Control" in ENG-101 {
+	when temperature > 50% of capacity        // CapacityFractionAppliesToOccupancy
+	then set AC1 mode cooling
+}
+
+rule "Classroom Capacity Warning" in ENG-101 {
+	when occupancy > 150% of capacity         // CapacityFractionRange
+	then notify service "Classroom occupancy is approaching the capacity limit."
+}
+
+rule "Classroom Capacity Warning" in ENG-101 {   // UniqueRuleNames
+	when occupancy > 100
+	then notify service "duplicate rule name"
+}
+
+rule "No Action" in ENG-101 {               // DC-12 (multiplicity: actions 1..*)
+	when occupancy > 0
+}
+
+rule "No Condition" in ENG-101 {            // DC-12 (multiplicity: conditions 1..*)
+	then turn on P1
+}
+
+rule "Single Operand AND" in ENG-101 {
+	when all(occupancy > 0)                   // AND needs at least 2 operands (multiplicity)
+	then turn on L1
+}
+
+rule "Foreign Device" in ENG-101 {
+	when occupancy > 0
+	then turn on ENG-102.L9                   // DC-13 device belongs to another classroom
+}
+
+simulate ENG-101 from Monday 09:00 for 0 min every 5 min   // DC-15 duration must be positive

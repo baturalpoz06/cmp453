@@ -1,0 +1,5 @@
+> java -jar target/classroom-twin.jar check examples/invalid/eng-101-syntax.twin
+ERROR   eng-101-syntax.twin:11:2 [syntax] mismatched input 'speaker' expecting '}'
+WARNING eng-101-syntax.twin:17:10 [dsl-check] Classroom ENG-101 has no sensors; the simulation will not produce readings
+eng-101-syntax.twin: INVALID (1 error(s), 1 warning(s))
+[exit code 1]

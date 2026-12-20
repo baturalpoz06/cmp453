@@ -1,0 +1,52 @@
+> java -cp <eclipse>/plugins/...;classes EclipseOclCheck ../cmp453.classroom/model/classroom.ecore <model.xmi>...
+(Eclipse 4.41 DSL package, plug-in org.eclipse.ocl.pivot 1.24.0, Pivot validation delegate; source: tools/EclipseOclCheck.java)
+delegate http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot -> org.eclipse.ocl.pivot.internal.delegate.OCLValidationDelegateFactory$Global
+== eng-101-valid.xmi: 0 error(s)
+   constraints: []
+== eng-101-invalid.xmi: 5 error(s)
+   The 'DC03_UniqueEquipmentIdentifiers' constraint is violated on 'Classroom {cmp453.classroom/examples/eng-101-invalid.xmi#//@classrooms.0}'
+   The 'DC09_NoConflictingCourses' constraint is violated on 'Classroom {cmp453.classroom/examples/eng-101-invalid.xmi#//@classrooms.0}'
+   The 'DC10_EnrollmentWithinCapacity' constraint is violated on 'Classroom {cmp453.classroom/examples/eng-101-invalid.xmi#//@classrooms.0}'
+   The 'DC08_StartBeforeEnd' constraint is violated on 'ScheduleEntry {cmp453.classroom/examples/eng-101-invalid.xmi#//@classrooms.0/@schedule.2}'
+   The 'DC15_PositiveSimulationParameters' constraint is violated on 'Simulation {cmp453.classroom/examples/eng-101-invalid.xmi#//@simulations.0}'
+   constraints: [DC03_UniqueEquipmentIdentifiers, DC08_StartBeforeEnd, DC09_NoConflictingCourses, DC10_EnrollmentWithinCapacity, DC15_PositiveSimulationParameters]
+== eng-101.xmi: 0 error(s)
+   constraints: []
+== campus.xmi: 0 error(s)
+   constraints: []
+== boundaries.xmi: 0 error(s)
+   constraints: []
+== eng-101-invalid.xmi: 20 error(s)
+   The 'DC01_UniqueClassroomIdentifiers' constraint is violated on 'ClassroomModel {cmp453.classroom.dsl/evidence/eng-101-invalid.xmi#/}'
+   The 'UniqueRuleNames' constraint is violated on 'ClassroomModel {cmp453.classroom.dsl/evidence/eng-101-invalid.xmi#/}'
+   The 'DC03_UniqueEquipmentIdentifiers' constraint is violated on 'Classroom {cmp453.classroom.dsl/evidence/eng-101-invalid.xmi#//@classrooms.0}'
+   The 'DC04_UniqueSensorIdentifiers' constraint is violated on 'Classroom {cmp453.classroom.dsl/evidence/eng-101-invalid.xmi#//@classrooms.0}'
+   The 'DC09_NoConflictingCourses' constraint is violated on 'Classroom {cmp453.classroom.dsl/evidence/eng-101-invalid.xmi#//@classrooms.0}'
+   The 'DC10_EnrollmentWithinCapacity' constraint is violated on 'Classroom {cmp453.classroom.dsl/evidence/eng-101-invalid.xmi#//@classrooms.0}'
+   The 'PositiveMeasurementInterval' constraint is violated on 'Sensor {cmp453.classroom.dsl/evidence/eng-101-invalid.xmi#//@classrooms.0/@sensors.2}'
+   The 'DC08_StartBeforeEnd' constraint is violated on 'ScheduleEntry {cmp453.classroom.dsl/evidence/eng-101-invalid.xmi#//@classrooms.0/@schedule.2}'
+   The 'MinutesWithinScheduleDay' constraint is violated on 'ScheduleEntry {cmp453.classroom.dsl/evidence/eng-101-invalid.xmi#//@classrooms.0/@schedule.3}'
+   The 'DC02_PositiveCapacity' constraint is violated on 'Classroom {cmp453.classroom.dsl/evidence/eng-101-invalid.xmi#//@classrooms.1}'
+   The 'DC01_NonemptyClassroomIdentifier' constraint is violated on 'Classroom {cmp453.classroom.dsl/evidence/eng-101-invalid.xmi#//@classrooms.2}'
+   The 'NonnegativeEnrollment' constraint is violated on 'Course {cmp453.classroom.dsl/evidence/eng-101-invalid.xmi#//@courses.2}'
+   The 'PositiveConditionDuration' constraint is violated on 'TemporalCondition {cmp453.classroom.dsl/evidence/eng-101-invalid.xmi#//@rules.0/@conditions.0}'
+   The 'CapacityFractionAppliesToOccupancy' constraint is violated on 'ComparisonCondition {cmp453.classroom.dsl/evidence/eng-101-invalid.xmi#//@rules.1/@conditions.0}'
+   The 'CapacityFractionRange' constraint is violated on 'CapacityFractionThreshold {cmp453.classroom.dsl/evidence/eng-101-invalid.xmi#//@rules.2/@conditions.0/@threshold}'
+   The feature 'actions' of 'AutomationRule {cmp453.classroom.dsl/evidence/eng-101-invalid.xmi#//@rules.4}' with 0 values must have at least 1 values
+   The feature 'conditions' of 'AutomationRule {cmp453.classroom.dsl/evidence/eng-101-invalid.xmi#//@rules.5}' with 0 values must have at least 1 values
+   The feature 'operands' of 'AndCondition {cmp453.classroom.dsl/evidence/eng-101-invalid.xmi#//@rules.6/@conditions.0}' with 1 values must have at least 2 values
+   The 'DC13_EquipmentInRuleClassroom' constraint is violated on 'TurnOn {cmp453.classroom.dsl/evidence/eng-101-invalid.xmi#//@rules.7/@actions.0}'
+   The 'DC15_PositiveSimulationParameters' constraint is violated on 'Simulation {cmp453.classroom.dsl/evidence/eng-101-invalid.xmi#//@simulations.0}'
+   constraints: [CapacityFractionAppliesToOccupancy, CapacityFractionRange, DC01_NonemptyClassroomIdentifier, DC01_UniqueClassroomIdentifiers, DC02_PositiveCapacity, DC03_UniqueEquipmentIdentifiers, DC04_UniqueSensorIdentifiers, DC08_StartBeforeEnd, DC09_NoConflictingCourses, DC10_EnrollmentWithinCapacity, DC13_EquipmentInRuleClassroom, DC15_PositiveSimulationParameters, MinutesWithinScheduleDay, NonnegativeEnrollment, PositiveConditionDuration, PositiveMeasurementInterval, UniqueRuleNames]
+== more-ocl-invalid.xmi: 4 error(s)
+   The 'NonemptyEquipmentIdentifier' constraint is violated on 'Projector {cmp453.classroom.dsl/evidence/more-ocl-invalid.xmi#//@classrooms.0/@equipment.1}'
+   The 'NonemptySensorIdentifier' constraint is violated on 'Sensor {cmp453.classroom.dsl/evidence/more-ocl-invalid.xmi#//@classrooms.0/@sensors.0}'
+   The 'DC13_HvacInRuleClassroom' constraint is violated on 'SetMode {cmp453.classroom.dsl/evidence/more-ocl-invalid.xmi#//@rules.0/@actions.0}'
+   The 'SimulationStartWithinDay' constraint is violated on 'Simulation {cmp453.classroom.dsl/evidence/more-ocl-invalid.xmi#//@simulations.0}'
+   constraints: [DC13_HvacInRuleClassroom, NonemptyEquipmentIdentifier, NonemptySensorIdentifier, SimulationStartWithinDay]
+== cross-model.xmi: 4 error(s)
+   The 'CourseInSameModel' constraint is violated on 'ScheduleEntry {cmp453.classroom.dsl/examples/invalid/cross-model.xmi#/0/@classrooms.0/@schedule.0}'
+   The 'RuleClassroomInSameModel' constraint is violated on 'AutomationRule {cmp453.classroom.dsl/examples/invalid/cross-model.xmi#/0/@rules.0}'
+   The 'NotificationTargetInSameModel' constraint is violated on 'Notify {cmp453.classroom.dsl/examples/invalid/cross-model.xmi#/0/@rules.0/@actions.0}'
+   The 'SimulationClassroomInSameModel' constraint is violated on 'Simulation {cmp453.classroom.dsl/examples/invalid/cross-model.xmi#/0/@simulations.0}'
+   constraints: [CourseInSameModel, NotificationTargetInSameModel, RuleClassroomInSameModel, SimulationClassroomInSameModel]

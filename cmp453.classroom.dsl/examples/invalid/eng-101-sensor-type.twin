@@ -1,0 +1,16 @@
+// Deliberately broken copy of eng-101.twin: syntax error.
+// DC-06: only the sensor types of the specification (occupancy, temperature,
+// illuminance) exist as keywords, so another sensor type cannot be written at all.
+notification service
+
+classroom ENG-101 "Engineering Building ENG-101" {
+	capacity 120
+	floor 1
+
+	light L1
+
+	occupancy sensor OS1 every 5 min
+	humidity sensor HS1 every 5 min      // DC-06 unknown sensor type
+}
+
+simulate ENG-101 from Monday 09:00 for 2 hours every 5 min

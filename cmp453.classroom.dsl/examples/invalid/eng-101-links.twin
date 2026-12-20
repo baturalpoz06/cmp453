@@ -1,0 +1,37 @@
+// Deliberately broken copy of eng-101.twin: cross-reference (linking) errors.
+// The DSL refers to courses, classrooms and devices by name; a name that does not
+// exist, or that names an element of the wrong type, is not silently created.
+notification service
+
+classroom ENG-101 "Engineering Building ENG-101" {
+	capacity 120
+	floor 1
+
+	projector P1
+	light L1
+	hvac AC1
+
+	occupancy sensor OS1 every 5 min
+	temperature sensor TS1 every 5 min
+
+	schedule CENG999 on Monday from 09:00 to 11:00   // unknown course
+}
+
+course CENG301 "Software Engineering" students 95
+
+rule "Automatic Lighting Control" in ENG-101 {
+	when occupancy = 0 for 10 min
+	then turn off L7                                 // unknown device in ENG-101
+}
+
+rule "Temperature Control" in ENG-101 {
+	when occupancy > 0 and temperature > 26
+	then set L1 mode cooling                         // DC-14: L1 is a Light, SetMode needs an HVAC
+}
+
+rule "Elsewhere" in ENG-404 {                        // unknown classroom
+	when occupancy > 0
+	then notify service "never"
+}
+
+simulate ENG-101 from Monday 09:00 for 2 hours every 5 min

@@ -1,0 +1,82 @@
+Smart Classroom Twin - simulation of classroom Lab 3/A "Computer Lab 3/A" (capacity 40, floor 3)
+Window: THU 09:30 - THU 10:30 (60 min), step 5 min
+Sensors: O1 OCCUPANCY every 2 min, T1 TEMPERATURE every 5 min
+Rules: 'Lab Cooling'
+Scenario: Lab 3/A Thursday morning: a temporal condition over an AND that is reset once and then satisfied
+------------------------------------------------------------------------------
+THU 09:30  INIT      Lab 3/A.LAB-LIGHTS (Light) state ACTIVE [model]
+THU 09:30  INIT      Lab 3/A.AC-NORTH (Hvac) state INACTIVE [scenario], mode OFF [scenario]
+THU 09:30  INIT      Lab 3/A.AC-SOUTH (Hvac) state INACTIVE [default], mode OFF [default]
+THU 09:30  INIT      occupancy = 0
+THU 09:30  INIT      temperature = 23
+THU 09:30  EVENT     environment occupancy 0 -> 35 (Lab session starts)
+THU 09:30  READING   Lab 3/A.O1 OCCUPANCY = 35
+THU 09:30  STATE     Lab 3/A occupancy 0 -> 35
+THU 09:30  READING   Lab 3/A.T1 TEMPERATURE = 23
+THU 09:32  READING   Lab 3/A.O1 OCCUPANCY = 35
+THU 09:34  READING   Lab 3/A.O1 OCCUPANCY = 35
+THU 09:35  READING   Lab 3/A.T1 TEMPERATURE = 23
+THU 09:36  READING   Lab 3/A.O1 OCCUPANCY = 35
+THU 09:38  READING   Lab 3/A.O1 OCCUPANCY = 35
+THU 09:40  EVENT     environment temperature 23 -> 25 (Computers heat the room)
+THU 09:40  READING   Lab 3/A.O1 OCCUPANCY = 35
+THU 09:40  READING   Lab 3/A.T1 TEMPERATURE = 25
+THU 09:40  STATE     Lab 3/A temperature 23 -> 25
+THU 09:40  TIMER     'Lab Cooling': [occupancy > 0 AND temperature > 24] became true; must hold for 10 min (until THU 09:50)
+THU 09:42  READING   Lab 3/A.O1 OCCUPANCY = 35
+THU 09:42  TIMER     'Lab Cooling': [occupancy > 0 AND temperature > 24] true for 2/10 min
+THU 09:44  READING   Lab 3/A.O1 OCCUPANCY = 35
+THU 09:44  TIMER     'Lab Cooling': [occupancy > 0 AND temperature > 24] true for 4/10 min
+THU 09:45  EVENT     environment temperature 25 -> 24 (Window opened)
+THU 09:45  READING   Lab 3/A.T1 TEMPERATURE = 24
+THU 09:45  STATE     Lab 3/A temperature 25 -> 24
+THU 09:45  TIMER     'Lab Cooling': [occupancy > 0 AND temperature > 24] no longer true after 5 min; timer reset
+THU 09:46  READING   Lab 3/A.O1 OCCUPANCY = 35
+THU 09:48  READING   Lab 3/A.O1 OCCUPANCY = 35
+THU 09:50  EVENT     environment temperature 24 -> 26 (Window closed)
+THU 09:50  READING   Lab 3/A.O1 OCCUPANCY = 35
+THU 09:50  READING   Lab 3/A.T1 TEMPERATURE = 26
+THU 09:50  STATE     Lab 3/A temperature 24 -> 26
+THU 09:50  TIMER     'Lab Cooling': [occupancy > 0 AND temperature > 24] became true; must hold for 10 min (until THU 10:00)
+THU 09:52  READING   Lab 3/A.O1 OCCUPANCY = 35
+THU 09:52  TIMER     'Lab Cooling': [occupancy > 0 AND temperature > 24] true for 2/10 min
+THU 09:54  READING   Lab 3/A.O1 OCCUPANCY = 35
+THU 09:54  TIMER     'Lab Cooling': [occupancy > 0 AND temperature > 24] true for 4/10 min
+THU 09:55  READING   Lab 3/A.T1 TEMPERATURE = 26
+THU 09:55  TIMER     'Lab Cooling': [occupancy > 0 AND temperature > 24] true for 5/10 min
+THU 09:56  READING   Lab 3/A.O1 OCCUPANCY = 35
+THU 09:56  TIMER     'Lab Cooling': [occupancy > 0 AND temperature > 24] true for 6/10 min
+THU 09:58  READING   Lab 3/A.O1 OCCUPANCY = 35
+THU 09:58  TIMER     'Lab Cooling': [occupancy > 0 AND temperature > 24] true for 8/10 min
+THU 10:00  READING   Lab 3/A.O1 OCCUPANCY = 35
+THU 10:00  READING   Lab 3/A.T1 TEMPERATURE = 26
+THU 10:00  TIMER     'Lab Cooling': [occupancy > 0 AND temperature > 24] has held for 10 min since THU 09:50 -> temporal condition satisfied
+THU 10:00  RULE      'Lab Cooling' triggered: (occupancy 35 > 0 AND temperature 26 > 24) for 10 min [since THU 09:50]
+THU 10:00  ACTION    SetMode Lab 3/A.AC-NORTH COOLING (rule 'Lab Cooling')
+THU 10:00  STATE     Lab 3/A.AC-NORTH state INACTIVE -> ACTIVE, mode OFF -> COOLING
+THU 10:00  ACTION    SetMode Lab 3/A.AC-SOUTH AUTOMATIC (rule 'Lab Cooling')
+THU 10:00  STATE     Lab 3/A.AC-SOUTH state INACTIVE -> ACTIVE, mode OFF -> AUTOMATIC
+THU 10:02  READING   Lab 3/A.O1 OCCUPANCY = 35
+THU 10:04  READING   Lab 3/A.O1 OCCUPANCY = 35
+THU 10:05  READING   Lab 3/A.T1 TEMPERATURE = 26
+THU 10:06  READING   Lab 3/A.O1 OCCUPANCY = 35
+THU 10:08  READING   Lab 3/A.O1 OCCUPANCY = 35
+THU 10:10  READING   Lab 3/A.O1 OCCUPANCY = 35
+THU 10:10  READING   Lab 3/A.T1 TEMPERATURE = 26
+THU 10:12  READING   Lab 3/A.O1 OCCUPANCY = 35
+THU 10:14  READING   Lab 3/A.O1 OCCUPANCY = 35
+THU 10:15  READING   Lab 3/A.T1 TEMPERATURE = 26
+THU 10:16  READING   Lab 3/A.O1 OCCUPANCY = 35
+THU 10:18  READING   Lab 3/A.O1 OCCUPANCY = 35
+THU 10:20  READING   Lab 3/A.O1 OCCUPANCY = 35
+THU 10:20  READING   Lab 3/A.T1 TEMPERATURE = 26
+THU 10:22  READING   Lab 3/A.O1 OCCUPANCY = 35
+THU 10:24  READING   Lab 3/A.O1 OCCUPANCY = 35
+THU 10:25  READING   Lab 3/A.T1 TEMPERATURE = 26
+THU 10:26  READING   Lab 3/A.O1 OCCUPANCY = 35
+THU 10:28  READING   Lab 3/A.O1 OCCUPANCY = 35
+THU 10:30  READING   Lab 3/A.O1 OCCUPANCY = 35
+THU 10:30  READING   Lab 3/A.T1 TEMPERATURE = 26
+------------------------------------------------------------------------------
+Summary: readings=44, stateChanges=6, rulesTriggered=1, actionsExecuted=2, notifications=0, rulesRearmed=0, dc11Violations=0
+Final state: THU 10:30: occupancy 35, temperature 26, illuminance ?, LAB-LIGHTS ACTIVE, AC-NORTH ACTIVE/COOLING, AC-SOUTH ACTIVE/AUTOMATIC

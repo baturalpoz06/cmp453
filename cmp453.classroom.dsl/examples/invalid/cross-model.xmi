@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Deliberately invalid: two ClassroomModel roots in one file. The first model's schedule, rule,
+     notification and simulation refer to elements of the second model, which violates
+     CourseInSameModel, RuleClassroomInSameModel, NotificationTargetInSameModel and
+     SimulationClassroomInSameModel. A single .twin file cannot express this. -->
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:classroom="http://www.hacettepe.edu.tr/cmp453/group16/classroom">
+  <classroom:ClassroomModel>
+    <classrooms identifier="A" name="Room A" capacity="30" floor="0">
+      <schedule day="MONDAY" startMinute="540" endMinute="600" course="/1/@courses.0"/>
+    </classrooms>
+    <rules name="foreign references" classroom="/1/@classrooms.0">
+      <conditions xsi:type="classroom:ComparisonCondition" measurement="OCCUPANCY" operator="GREATER_THAN">
+        <threshold xsi:type="classroom:AbsoluteThreshold" value="0.0"/>
+      </conditions>
+      <actions xsi:type="classroom:Notify" message="m" target="/1/@notificationService"/>
+    </rules>
+    <simulations classroom="/1/@classrooms.0" startDay="MONDAY" startMinute="540" durationMinutes="60" intervalMinutes="5"/>
+  </classroom:ClassroomModel>
+  <classroom:ClassroomModel>
+    <classrooms identifier="B" name="Room B" capacity="30" floor="0"/>
+    <courses code="X" name="Course X" registeredStudents="5"/>
+    <notificationService/>
+  </classroom:ClassroomModel>
+</xmi:XMI>

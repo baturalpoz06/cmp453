@@ -1,0 +1,20 @@
+{
+  "description": "ENG-101 Monday lecture (Domain Analysis Specification, section 9)",
+  "classroom": "ENG-101",
+  "initialState": {
+    "occupancy": 0,
+    "temperature": 24.0,
+    "illuminance": 450,
+    "equipment": {
+      "P1": { "state": "ACTIVE" },
+      "L1": { "state": "ACTIVE" },
+      "AC1": { "state": "INACTIVE", "mode": "OFF" }
+    }
+  },
+  "events": [
+    { "time": "09:00", "measurement": "OCCUPANCY", "value": 95, "description": "The class begins" },
+    { "time": "09:30", "measurement": "TEMPERATURE", "value": 27, "description": "Classroom temperature increases" },
+    { "time": "10:00", "measurement": "OCCUPANCY", "value": 110, "description": "Actual occupancy increases" },
+    { "time": "10:30", "measurement": "OCCUPANCY", "value": 0, "description": "All students leave the classroom" }
+  ]
+}

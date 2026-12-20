@@ -1,0 +1,3414 @@
+{
+  "model": "campus.twin",
+  "scenario": "campus-b204.json",
+  "simulation": {
+    "classroom": "B-204",
+    "capacity": 30,
+    "start": "TUE 13:00",
+    "end": "TUE 16:00",
+    "durationMinutes": 180,
+    "stepMinutes": 10,
+    "sensors": [
+      {
+        "id": "OCC",
+        "kind": "OCCUPANCY",
+        "intervalMinutes": 1
+      },
+      {
+        "id": "TEMP",
+        "kind": "TEMPERATURE",
+        "intervalMinutes": 10
+      },
+      {
+        "id": "LUX",
+        "kind": "ILLUMINANCE",
+        "intervalMinutes": 15
+      }
+    ],
+    "rules": [
+      "Heat Cold Room",
+      "Dim Room Lights",
+      "Lecture Start",
+      "Crowded Seminar",
+      "Empty Room Shutdown"
+    ]
+  },
+  "log": [
+    {
+      "time": "TUE 13:00",
+      "minute": 2220,
+      "type": "INIT",
+      "text": "B-204.L1 (Light) state INACTIVE [default]",
+      "data": {
+        "device": "B-204.L1",
+        "state": "INACTIVE",
+        "mode": null
+      }
+    },
+    {
+      "time": "TUE 13:00",
+      "minute": 2220,
+      "type": "INIT",
+      "text": "B-204.L2 (Light) state INACTIVE [default]",
+      "data": {
+        "device": "B-204.L2",
+        "state": "INACTIVE",
+        "mode": null
+      }
+    },
+    {
+      "time": "TUE 13:00",
+      "minute": 2220,
+      "type": "INIT",
+      "text": "B-204.BEAMER (Projector) state INACTIVE [model]",
+      "data": {
+        "device": "B-204.BEAMER",
+        "state": "INACTIVE",
+        "mode": null
+      }
+    },
+    {
+      "time": "TUE 13:00",
+      "minute": 2220,
+      "type": "INIT",
+      "text": "B-204.HV1 (Hvac) state INACTIVE [model], mode OFF [model]",
+      "data": {
+        "device": "B-204.HV1",
+        "state": "INACTIVE",
+        "mode": "OFF"
+      }
+    },
+    {
+      "time": "TUE 13:00",
+      "minute": 2220,
+      "type": "INIT",
+      "text": "occupancy = 0",
+      "data": {
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "TUE 13:00",
+      "minute": 2220,
+      "type": "INIT",
+      "text": "temperature = 17",
+      "data": {
+        "measurement": "TEMPERATURE",
+        "value": 17.0
+      }
+    },
+    {
+      "time": "TUE 13:00",
+      "minute": 2220,
+      "type": "INIT",
+      "text": "illuminance = 250",
+      "data": {
+        "measurement": "ILLUMINANCE",
+        "value": 250.0
+      }
+    },
+    {
+      "time": "TUE 13:00",
+      "minute": 2220,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 0",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "TUE 13:00",
+      "minute": 2220,
+      "type": "READING",
+      "text": "B-204.TEMP TEMPERATURE = 17",
+      "data": {
+        "sensor": "B-204.TEMP",
+        "measurement": "TEMPERATURE",
+        "value": 17.0
+      }
+    },
+    {
+      "time": "TUE 13:00",
+      "minute": 2220,
+      "type": "READING",
+      "text": "B-204.LUX ILLUMINANCE = 250",
+      "data": {
+        "sensor": "B-204.LUX",
+        "measurement": "ILLUMINANCE",
+        "value": 250.0
+      }
+    },
+    {
+      "time": "TUE 13:00",
+      "minute": 2220,
+      "type": "TIMER",
+      "text": "'Empty Room Shutdown': [occupancy = 0] became true; must hold for 15 min (until TUE 13:15)",
+      "data": {
+        "rule": "Empty Room Shutdown",
+        "elapsed": 0,
+        "required": 15
+      }
+    },
+    {
+      "time": "TUE 13:01",
+      "minute": 2221,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 0",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "TUE 13:01",
+      "minute": 2221,
+      "type": "TIMER",
+      "text": "'Empty Room Shutdown': [occupancy = 0] true for 1/15 min",
+      "data": {
+        "rule": "Empty Room Shutdown",
+        "elapsed": 1,
+        "required": 15
+      }
+    },
+    {
+      "time": "TUE 13:02",
+      "minute": 2222,
+      "type": "EVENT",
+      "text": "environment occupancy 0 -> 12 (Students arrive)",
+      "data": {
+        "measurement": "OCCUPANCY",
+        "value": 12.0
+      }
+    },
+    {
+      "time": "TUE 13:02",
+      "minute": 2222,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 12",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 12.0
+      }
+    },
+    {
+      "time": "TUE 13:02",
+      "minute": 2222,
+      "type": "STATE",
+      "text": "B-204 occupancy 0 -> 12",
+      "data": {
+        "measurement": "OCCUPANCY",
+        "old": 0.0,
+        "new": 12.0
+      }
+    },
+    {
+      "time": "TUE 13:02",
+      "minute": 2222,
+      "type": "RULE",
+      "text": "'Heat Cold Room' triggered: occupancy 12 > 0 AND temperature 17 < 18.5",
+      "data": {
+        "rule": "Heat Cold Room",
+        "event": "triggered"
+      }
+    },
+    {
+      "time": "TUE 13:02",
+      "minute": 2222,
+      "type": "ACTION",
+      "text": "SetMode B-204.HV1 HEATING (rule 'Heat Cold Room')",
+      "data": {
+        "action": "SetMode",
+        "target": "B-204.HV1",
+        "mode": "HEATING",
+        "rule": "Heat Cold Room"
+      }
+    },
+    {
+      "time": "TUE 13:02",
+      "minute": 2222,
+      "type": "STATE",
+      "text": "B-204.HV1 state INACTIVE -> ACTIVE, mode OFF -> HEATING",
+      "data": {
+        "device": "B-204.HV1",
+        "oldState": "INACTIVE",
+        "newState": "ACTIVE",
+        "oldMode": "OFF",
+        "newMode": "HEATING"
+      }
+    },
+    {
+      "time": "TUE 13:02",
+      "minute": 2222,
+      "type": "RULE",
+      "text": "'Dim Room Lights' triggered: occupancy 12 > 0 AND illuminance 250 < 300",
+      "data": {
+        "rule": "Dim Room Lights",
+        "event": "triggered"
+      }
+    },
+    {
+      "time": "TUE 13:02",
+      "minute": 2222,
+      "type": "ACTION",
+      "text": "TurnOn B-204.L1 (rule 'Dim Room Lights')",
+      "data": {
+        "action": "TurnOn",
+        "target": "B-204.L1",
+        "rule": "Dim Room Lights"
+      }
+    },
+    {
+      "time": "TUE 13:02",
+      "minute": 2222,
+      "type": "STATE",
+      "text": "B-204.L1 state INACTIVE -> ACTIVE",
+      "data": {
+        "device": "B-204.L1",
+        "oldState": "INACTIVE",
+        "newState": "ACTIVE",
+        "oldMode": null,
+        "newMode": null
+      }
+    },
+    {
+      "time": "TUE 13:02",
+      "minute": 2222,
+      "type": "ACTION",
+      "text": "TurnOn B-204.L2 (rule 'Dim Room Lights')",
+      "data": {
+        "action": "TurnOn",
+        "target": "B-204.L2",
+        "rule": "Dim Room Lights"
+      }
+    },
+    {
+      "time": "TUE 13:02",
+      "minute": 2222,
+      "type": "STATE",
+      "text": "B-204.L2 state INACTIVE -> ACTIVE",
+      "data": {
+        "device": "B-204.L2",
+        "oldState": "INACTIVE",
+        "newState": "ACTIVE",
+        "oldMode": null,
+        "newMode": null
+      }
+    },
+    {
+      "time": "TUE 13:02",
+      "minute": 2222,
+      "type": "RULE",
+      "text": "'Lecture Start' triggered: occupancy 12 > 5",
+      "data": {
+        "rule": "Lecture Start",
+        "event": "triggered"
+      }
+    },
+    {
+      "time": "TUE 13:02",
+      "minute": 2222,
+      "type": "ACTION",
+      "text": "TurnOn B-204.BEAMER (rule 'Lecture Start')",
+      "data": {
+        "action": "TurnOn",
+        "target": "B-204.BEAMER",
+        "rule": "Lecture Start"
+      }
+    },
+    {
+      "time": "TUE 13:02",
+      "minute": 2222,
+      "type": "STATE",
+      "text": "B-204.BEAMER state INACTIVE -> ACTIVE",
+      "data": {
+        "device": "B-204.BEAMER",
+        "oldState": "INACTIVE",
+        "newState": "ACTIVE",
+        "oldMode": null,
+        "newMode": null
+      }
+    },
+    {
+      "time": "TUE 13:02",
+      "minute": 2222,
+      "type": "TIMER",
+      "text": "'Empty Room Shutdown': [occupancy = 0] no longer true after 2 min; timer reset",
+      "data": {
+        "rule": "Empty Room Shutdown",
+        "elapsed": 2,
+        "required": 15
+      }
+    },
+    {
+      "time": "TUE 13:03",
+      "minute": 2223,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 12",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 12.0
+      }
+    },
+    {
+      "time": "TUE 13:04",
+      "minute": 2224,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 12",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 12.0
+      }
+    },
+    {
+      "time": "TUE 13:05",
+      "minute": 2225,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 12",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 12.0
+      }
+    },
+    {
+      "time": "TUE 13:06",
+      "minute": 2226,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 12",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 12.0
+      }
+    },
+    {
+      "time": "TUE 13:07",
+      "minute": 2227,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 12",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 12.0
+      }
+    },
+    {
+      "time": "TUE 13:08",
+      "minute": 2228,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 12",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 12.0
+      }
+    },
+    {
+      "time": "TUE 13:09",
+      "minute": 2229,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 12",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 12.0
+      }
+    },
+    {
+      "time": "TUE 13:10",
+      "minute": 2230,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 12",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 12.0
+      }
+    },
+    {
+      "time": "TUE 13:10",
+      "minute": 2230,
+      "type": "READING",
+      "text": "B-204.TEMP TEMPERATURE = 17",
+      "data": {
+        "sensor": "B-204.TEMP",
+        "measurement": "TEMPERATURE",
+        "value": 17.0
+      }
+    },
+    {
+      "time": "TUE 13:11",
+      "minute": 2231,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 12",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 12.0
+      }
+    },
+    {
+      "time": "TUE 13:12",
+      "minute": 2232,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 12",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 12.0
+      }
+    },
+    {
+      "time": "TUE 13:13",
+      "minute": 2233,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 12",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 12.0
+      }
+    },
+    {
+      "time": "TUE 13:14",
+      "minute": 2234,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 12",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 12.0
+      }
+    },
+    {
+      "time": "TUE 13:15",
+      "minute": 2235,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 12",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 12.0
+      }
+    },
+    {
+      "time": "TUE 13:15",
+      "minute": 2235,
+      "type": "READING",
+      "text": "B-204.LUX ILLUMINANCE = 250",
+      "data": {
+        "sensor": "B-204.LUX",
+        "measurement": "ILLUMINANCE",
+        "value": 250.0
+      }
+    },
+    {
+      "time": "TUE 13:16",
+      "minute": 2236,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 12",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 12.0
+      }
+    },
+    {
+      "time": "TUE 13:17",
+      "minute": 2237,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 12",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 12.0
+      }
+    },
+    {
+      "time": "TUE 13:18",
+      "minute": 2238,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 12",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 12.0
+      }
+    },
+    {
+      "time": "TUE 13:19",
+      "minute": 2239,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 12",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 12.0
+      }
+    },
+    {
+      "time": "TUE 13:20",
+      "minute": 2240,
+      "type": "EVENT",
+      "text": "environment temperature 17 -> 19 (Room warms up)",
+      "data": {
+        "measurement": "TEMPERATURE",
+        "value": 19.0
+      }
+    },
+    {
+      "time": "TUE 13:20",
+      "minute": 2240,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 12",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 12.0
+      }
+    },
+    {
+      "time": "TUE 13:20",
+      "minute": 2240,
+      "type": "READING",
+      "text": "B-204.TEMP TEMPERATURE = 19",
+      "data": {
+        "sensor": "B-204.TEMP",
+        "measurement": "TEMPERATURE",
+        "value": 19.0
+      }
+    },
+    {
+      "time": "TUE 13:20",
+      "minute": 2240,
+      "type": "STATE",
+      "text": "B-204 temperature 17 -> 19",
+      "data": {
+        "measurement": "TEMPERATURE",
+        "old": 17.0,
+        "new": 19.0
+      }
+    },
+    {
+      "time": "TUE 13:20",
+      "minute": 2240,
+      "type": "REARM",
+      "text": "'Heat Cold Room' conditions no longer hold (occupancy 12 > 0 AND temperature 19 < 18.5); rule re-armed",
+      "data": {
+        "rule": "Heat Cold Room",
+        "event": "rearmed"
+      }
+    },
+    {
+      "time": "TUE 13:21",
+      "minute": 2241,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 12",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 12.0
+      }
+    },
+    {
+      "time": "TUE 13:22",
+      "minute": 2242,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 12",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 12.0
+      }
+    },
+    {
+      "time": "TUE 13:23",
+      "minute": 2243,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 12",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 12.0
+      }
+    },
+    {
+      "time": "TUE 13:24",
+      "minute": 2244,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 12",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 12.0
+      }
+    },
+    {
+      "time": "TUE 13:25",
+      "minute": 2245,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 12",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 12.0
+      }
+    },
+    {
+      "time": "TUE 13:26",
+      "minute": 2246,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 12",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 12.0
+      }
+    },
+    {
+      "time": "TUE 13:27",
+      "minute": 2247,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 12",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 12.0
+      }
+    },
+    {
+      "time": "TUE 13:28",
+      "minute": 2248,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 12",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 12.0
+      }
+    },
+    {
+      "time": "TUE 13:29",
+      "minute": 2249,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 12",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 12.0
+      }
+    },
+    {
+      "time": "TUE 13:30",
+      "minute": 2250,
+      "type": "EVENT",
+      "text": "environment illuminance 250 -> 520 (Daylight)",
+      "data": {
+        "measurement": "ILLUMINANCE",
+        "value": 520.0
+      }
+    },
+    {
+      "time": "TUE 13:30",
+      "minute": 2250,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 12",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 12.0
+      }
+    },
+    {
+      "time": "TUE 13:30",
+      "minute": 2250,
+      "type": "READING",
+      "text": "B-204.TEMP TEMPERATURE = 19",
+      "data": {
+        "sensor": "B-204.TEMP",
+        "measurement": "TEMPERATURE",
+        "value": 19.0
+      }
+    },
+    {
+      "time": "TUE 13:30",
+      "minute": 2250,
+      "type": "READING",
+      "text": "B-204.LUX ILLUMINANCE = 520",
+      "data": {
+        "sensor": "B-204.LUX",
+        "measurement": "ILLUMINANCE",
+        "value": 520.0
+      }
+    },
+    {
+      "time": "TUE 13:30",
+      "minute": 2250,
+      "type": "STATE",
+      "text": "B-204 illuminance 250 -> 520",
+      "data": {
+        "measurement": "ILLUMINANCE",
+        "old": 250.0,
+        "new": 520.0
+      }
+    },
+    {
+      "time": "TUE 13:30",
+      "minute": 2250,
+      "type": "REARM",
+      "text": "'Dim Room Lights' conditions no longer hold (occupancy 12 > 0 AND illuminance 520 < 300); rule re-armed",
+      "data": {
+        "rule": "Dim Room Lights",
+        "event": "rearmed"
+      }
+    },
+    {
+      "time": "TUE 13:31",
+      "minute": 2251,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 12",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 12.0
+      }
+    },
+    {
+      "time": "TUE 13:32",
+      "minute": 2252,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 12",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 12.0
+      }
+    },
+    {
+      "time": "TUE 13:33",
+      "minute": 2253,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 12",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 12.0
+      }
+    },
+    {
+      "time": "TUE 13:34",
+      "minute": 2254,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 12",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 12.0
+      }
+    },
+    {
+      "time": "TUE 13:35",
+      "minute": 2255,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 12",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 12.0
+      }
+    },
+    {
+      "time": "TUE 13:36",
+      "minute": 2256,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 12",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 12.0
+      }
+    },
+    {
+      "time": "TUE 13:37",
+      "minute": 2257,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 12",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 12.0
+      }
+    },
+    {
+      "time": "TUE 13:38",
+      "minute": 2258,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 12",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 12.0
+      }
+    },
+    {
+      "time": "TUE 13:39",
+      "minute": 2259,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 12",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 12.0
+      }
+    },
+    {
+      "time": "TUE 13:40",
+      "minute": 2260,
+      "type": "EVENT",
+      "text": "environment occupancy 12 -> 26 (Latecomers)",
+      "data": {
+        "measurement": "OCCUPANCY",
+        "value": 26.0
+      }
+    },
+    {
+      "time": "TUE 13:40",
+      "minute": 2260,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 26",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 26.0
+      }
+    },
+    {
+      "time": "TUE 13:40",
+      "minute": 2260,
+      "type": "STATE",
+      "text": "B-204 occupancy 12 -> 26",
+      "data": {
+        "measurement": "OCCUPANCY",
+        "old": 12.0,
+        "new": 26.0
+      }
+    },
+    {
+      "time": "TUE 13:40",
+      "minute": 2260,
+      "type": "READING",
+      "text": "B-204.TEMP TEMPERATURE = 19",
+      "data": {
+        "sensor": "B-204.TEMP",
+        "measurement": "TEMPERATURE",
+        "value": 19.0
+      }
+    },
+    {
+      "time": "TUE 13:40",
+      "minute": 2260,
+      "type": "RULE",
+      "text": "'Crowded Seminar' triggered: occupancy 26 > 80% of capacity (24)",
+      "data": {
+        "rule": "Crowded Seminar",
+        "event": "triggered"
+      }
+    },
+    {
+      "time": "TUE 13:40",
+      "minute": 2260,
+      "type": "NOTIFY",
+      "text": "[B-204] B-204 is more than 80% full. (rule 'Crowded Seminar')",
+      "data": {
+        "action": "Notify",
+        "message": "B-204 is more than 80% full.",
+        "rule": "Crowded Seminar",
+        "classroom": "B-204"
+      }
+    },
+    {
+      "time": "TUE 13:41",
+      "minute": 2261,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 26",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 26.0
+      }
+    },
+    {
+      "time": "TUE 13:42",
+      "minute": 2262,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 26",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 26.0
+      }
+    },
+    {
+      "time": "TUE 13:43",
+      "minute": 2263,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 26",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 26.0
+      }
+    },
+    {
+      "time": "TUE 13:44",
+      "minute": 2264,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 26",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 26.0
+      }
+    },
+    {
+      "time": "TUE 13:45",
+      "minute": 2265,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 26",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 26.0
+      }
+    },
+    {
+      "time": "TUE 13:45",
+      "minute": 2265,
+      "type": "READING",
+      "text": "B-204.LUX ILLUMINANCE = 520",
+      "data": {
+        "sensor": "B-204.LUX",
+        "measurement": "ILLUMINANCE",
+        "value": 520.0
+      }
+    },
+    {
+      "time": "TUE 13:46",
+      "minute": 2266,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 26",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 26.0
+      }
+    },
+    {
+      "time": "TUE 13:47",
+      "minute": 2267,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 26",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 26.0
+      }
+    },
+    {
+      "time": "TUE 13:48",
+      "minute": 2268,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 26",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 26.0
+      }
+    },
+    {
+      "time": "TUE 13:49",
+      "minute": 2269,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 26",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 26.0
+      }
+    },
+    {
+      "time": "TUE 13:50",
+      "minute": 2270,
+      "type": "EVENT",
+      "text": "environment occupancy 26 -> 20 (Some students leave)",
+      "data": {
+        "measurement": "OCCUPANCY",
+        "value": 20.0
+      }
+    },
+    {
+      "time": "TUE 13:50",
+      "minute": 2270,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 20",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 20.0
+      }
+    },
+    {
+      "time": "TUE 13:50",
+      "minute": 2270,
+      "type": "STATE",
+      "text": "B-204 occupancy 26 -> 20",
+      "data": {
+        "measurement": "OCCUPANCY",
+        "old": 26.0,
+        "new": 20.0
+      }
+    },
+    {
+      "time": "TUE 13:50",
+      "minute": 2270,
+      "type": "READING",
+      "text": "B-204.TEMP TEMPERATURE = 19",
+      "data": {
+        "sensor": "B-204.TEMP",
+        "measurement": "TEMPERATURE",
+        "value": 19.0
+      }
+    },
+    {
+      "time": "TUE 13:50",
+      "minute": 2270,
+      "type": "REARM",
+      "text": "'Crowded Seminar' conditions no longer hold (occupancy 20 > 80% of capacity (24)); rule re-armed",
+      "data": {
+        "rule": "Crowded Seminar",
+        "event": "rearmed"
+      }
+    },
+    {
+      "time": "TUE 13:51",
+      "minute": 2271,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 20",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 20.0
+      }
+    },
+    {
+      "time": "TUE 13:52",
+      "minute": 2272,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 20",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 20.0
+      }
+    },
+    {
+      "time": "TUE 13:53",
+      "minute": 2273,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 20",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 20.0
+      }
+    },
+    {
+      "time": "TUE 13:54",
+      "minute": 2274,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 20",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 20.0
+      }
+    },
+    {
+      "time": "TUE 13:55",
+      "minute": 2275,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 20",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 20.0
+      }
+    },
+    {
+      "time": "TUE 13:56",
+      "minute": 2276,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 20",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 20.0
+      }
+    },
+    {
+      "time": "TUE 13:57",
+      "minute": 2277,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 20",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 20.0
+      }
+    },
+    {
+      "time": "TUE 13:58",
+      "minute": 2278,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 20",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 20.0
+      }
+    },
+    {
+      "time": "TUE 13:59",
+      "minute": 2279,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 20",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 20.0
+      }
+    },
+    {
+      "time": "TUE 14:00",
+      "minute": 2280,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 20",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 20.0
+      }
+    },
+    {
+      "time": "TUE 14:00",
+      "minute": 2280,
+      "type": "READING",
+      "text": "B-204.TEMP TEMPERATURE = 19",
+      "data": {
+        "sensor": "B-204.TEMP",
+        "measurement": "TEMPERATURE",
+        "value": 19.0
+      }
+    },
+    {
+      "time": "TUE 14:00",
+      "minute": 2280,
+      "type": "READING",
+      "text": "B-204.LUX ILLUMINANCE = 520",
+      "data": {
+        "sensor": "B-204.LUX",
+        "measurement": "ILLUMINANCE",
+        "value": 520.0
+      }
+    },
+    {
+      "time": "TUE 14:01",
+      "minute": 2281,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 20",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 20.0
+      }
+    },
+    {
+      "time": "TUE 14:02",
+      "minute": 2282,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 20",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 20.0
+      }
+    },
+    {
+      "time": "TUE 14:03",
+      "minute": 2283,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 20",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 20.0
+      }
+    },
+    {
+      "time": "TUE 14:04",
+      "minute": 2284,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 20",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 20.0
+      }
+    },
+    {
+      "time": "TUE 14:05",
+      "minute": 2285,
+      "type": "EVENT",
+      "text": "environment occupancy 20 -> 27 (Room fills again)",
+      "data": {
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:05",
+      "minute": 2285,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:05",
+      "minute": 2285,
+      "type": "STATE",
+      "text": "B-204 occupancy 20 -> 27",
+      "data": {
+        "measurement": "OCCUPANCY",
+        "old": 20.0,
+        "new": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:05",
+      "minute": 2285,
+      "type": "RULE",
+      "text": "'Crowded Seminar' triggered: occupancy 27 > 80% of capacity (24)",
+      "data": {
+        "rule": "Crowded Seminar",
+        "event": "triggered"
+      }
+    },
+    {
+      "time": "TUE 14:05",
+      "minute": 2285,
+      "type": "NOTIFY",
+      "text": "[B-204] B-204 is more than 80% full. (rule 'Crowded Seminar')",
+      "data": {
+        "action": "Notify",
+        "message": "B-204 is more than 80% full.",
+        "rule": "Crowded Seminar",
+        "classroom": "B-204"
+      }
+    },
+    {
+      "time": "TUE 14:06",
+      "minute": 2286,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:07",
+      "minute": 2287,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:08",
+      "minute": 2288,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:09",
+      "minute": 2289,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:10",
+      "minute": 2290,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:10",
+      "minute": 2290,
+      "type": "READING",
+      "text": "B-204.TEMP TEMPERATURE = 19",
+      "data": {
+        "sensor": "B-204.TEMP",
+        "measurement": "TEMPERATURE",
+        "value": 19.0
+      }
+    },
+    {
+      "time": "TUE 14:11",
+      "minute": 2291,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:12",
+      "minute": 2292,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:13",
+      "minute": 2293,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:14",
+      "minute": 2294,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:15",
+      "minute": 2295,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:15",
+      "minute": 2295,
+      "type": "READING",
+      "text": "B-204.LUX ILLUMINANCE = 520",
+      "data": {
+        "sensor": "B-204.LUX",
+        "measurement": "ILLUMINANCE",
+        "value": 520.0
+      }
+    },
+    {
+      "time": "TUE 14:16",
+      "minute": 2296,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:17",
+      "minute": 2297,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:18",
+      "minute": 2298,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:19",
+      "minute": 2299,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:20",
+      "minute": 2300,
+      "type": "EVENT",
+      "text": "environment occupancy 27 -> 35 (Faulty sensor value above capacity)",
+      "data": {
+        "measurement": "OCCUPANCY",
+        "value": 35.0
+      }
+    },
+    {
+      "time": "TUE 14:20",
+      "minute": 2300,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 35",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 35.0
+      }
+    },
+    {
+      "time": "TUE 14:20",
+      "minute": 2300,
+      "type": "VIOLATION",
+      "text": "DC-11: occupancy 35 from B-204.OCC is not an integer between 0 and capacity 30; reading rejected, digital occupancy stays 27",
+      "data": {
+        "constraint": "DC-11",
+        "sensor": "B-204.OCC",
+        "value": 35.0
+      }
+    },
+    {
+      "time": "TUE 14:20",
+      "minute": 2300,
+      "type": "READING",
+      "text": "B-204.TEMP TEMPERATURE = 19",
+      "data": {
+        "sensor": "B-204.TEMP",
+        "measurement": "TEMPERATURE",
+        "value": 19.0
+      }
+    },
+    {
+      "time": "TUE 14:21",
+      "minute": 2301,
+      "type": "EVENT",
+      "text": "environment occupancy 35 -> 27 (Sensor back to normal)",
+      "data": {
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:21",
+      "minute": 2301,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:22",
+      "minute": 2302,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:23",
+      "minute": 2303,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:24",
+      "minute": 2304,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:25",
+      "minute": 2305,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:26",
+      "minute": 2306,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:27",
+      "minute": 2307,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:28",
+      "minute": 2308,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:29",
+      "minute": 2309,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:30",
+      "minute": 2310,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:30",
+      "minute": 2310,
+      "type": "READING",
+      "text": "B-204.TEMP TEMPERATURE = 19",
+      "data": {
+        "sensor": "B-204.TEMP",
+        "measurement": "TEMPERATURE",
+        "value": 19.0
+      }
+    },
+    {
+      "time": "TUE 14:30",
+      "minute": 2310,
+      "type": "READING",
+      "text": "B-204.LUX ILLUMINANCE = 520",
+      "data": {
+        "sensor": "B-204.LUX",
+        "measurement": "ILLUMINANCE",
+        "value": 520.0
+      }
+    },
+    {
+      "time": "TUE 14:31",
+      "minute": 2311,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:32",
+      "minute": 2312,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:33",
+      "minute": 2313,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:34",
+      "minute": 2314,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:35",
+      "minute": 2315,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:36",
+      "minute": 2316,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:37",
+      "minute": 2317,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:38",
+      "minute": 2318,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:39",
+      "minute": 2319,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:40",
+      "minute": 2320,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:40",
+      "minute": 2320,
+      "type": "READING",
+      "text": "B-204.TEMP TEMPERATURE = 19",
+      "data": {
+        "sensor": "B-204.TEMP",
+        "measurement": "TEMPERATURE",
+        "value": 19.0
+      }
+    },
+    {
+      "time": "TUE 14:41",
+      "minute": 2321,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:42",
+      "minute": 2322,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:43",
+      "minute": 2323,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:44",
+      "minute": 2324,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:45",
+      "minute": 2325,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:45",
+      "minute": 2325,
+      "type": "READING",
+      "text": "B-204.LUX ILLUMINANCE = 520",
+      "data": {
+        "sensor": "B-204.LUX",
+        "measurement": "ILLUMINANCE",
+        "value": 520.0
+      }
+    },
+    {
+      "time": "TUE 14:46",
+      "minute": 2326,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:47",
+      "minute": 2327,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:48",
+      "minute": 2328,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:49",
+      "minute": 2329,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:50",
+      "minute": 2330,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:50",
+      "minute": 2330,
+      "type": "READING",
+      "text": "B-204.TEMP TEMPERATURE = 19",
+      "data": {
+        "sensor": "B-204.TEMP",
+        "measurement": "TEMPERATURE",
+        "value": 19.0
+      }
+    },
+    {
+      "time": "TUE 14:51",
+      "minute": 2331,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:52",
+      "minute": 2332,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:53",
+      "minute": 2333,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:54",
+      "minute": 2334,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:55",
+      "minute": 2335,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:56",
+      "minute": 2336,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:57",
+      "minute": 2337,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:58",
+      "minute": 2338,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 14:59",
+      "minute": 2339,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 27",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 27.0
+      }
+    },
+    {
+      "time": "TUE 15:00",
+      "minute": 2340,
+      "type": "EVENT",
+      "text": "environment occupancy 27 -> 0 (Break between courses)",
+      "data": {
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "TUE 15:00",
+      "minute": 2340,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 0",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "TUE 15:00",
+      "minute": 2340,
+      "type": "STATE",
+      "text": "B-204 occupancy 27 -> 0",
+      "data": {
+        "measurement": "OCCUPANCY",
+        "old": 27.0,
+        "new": 0.0
+      }
+    },
+    {
+      "time": "TUE 15:00",
+      "minute": 2340,
+      "type": "READING",
+      "text": "B-204.TEMP TEMPERATURE = 19",
+      "data": {
+        "sensor": "B-204.TEMP",
+        "measurement": "TEMPERATURE",
+        "value": 19.0
+      }
+    },
+    {
+      "time": "TUE 15:00",
+      "minute": 2340,
+      "type": "READING",
+      "text": "B-204.LUX ILLUMINANCE = 520",
+      "data": {
+        "sensor": "B-204.LUX",
+        "measurement": "ILLUMINANCE",
+        "value": 520.0
+      }
+    },
+    {
+      "time": "TUE 15:00",
+      "minute": 2340,
+      "type": "REARM",
+      "text": "'Lecture Start' conditions no longer hold (occupancy 0 > 5); rule re-armed",
+      "data": {
+        "rule": "Lecture Start",
+        "event": "rearmed"
+      }
+    },
+    {
+      "time": "TUE 15:00",
+      "minute": 2340,
+      "type": "REARM",
+      "text": "'Crowded Seminar' conditions no longer hold (occupancy 0 > 80% of capacity (24)); rule re-armed",
+      "data": {
+        "rule": "Crowded Seminar",
+        "event": "rearmed"
+      }
+    },
+    {
+      "time": "TUE 15:00",
+      "minute": 2340,
+      "type": "TIMER",
+      "text": "'Empty Room Shutdown': [occupancy = 0] became true; must hold for 15 min (until TUE 15:15)",
+      "data": {
+        "rule": "Empty Room Shutdown",
+        "elapsed": 0,
+        "required": 15
+      }
+    },
+    {
+      "time": "TUE 15:01",
+      "minute": 2341,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 0",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "TUE 15:01",
+      "minute": 2341,
+      "type": "TIMER",
+      "text": "'Empty Room Shutdown': [occupancy = 0] true for 1/15 min",
+      "data": {
+        "rule": "Empty Room Shutdown",
+        "elapsed": 1,
+        "required": 15
+      }
+    },
+    {
+      "time": "TUE 15:02",
+      "minute": 2342,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 0",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "TUE 15:02",
+      "minute": 2342,
+      "type": "TIMER",
+      "text": "'Empty Room Shutdown': [occupancy = 0] true for 2/15 min",
+      "data": {
+        "rule": "Empty Room Shutdown",
+        "elapsed": 2,
+        "required": 15
+      }
+    },
+    {
+      "time": "TUE 15:03",
+      "minute": 2343,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 0",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "TUE 15:03",
+      "minute": 2343,
+      "type": "TIMER",
+      "text": "'Empty Room Shutdown': [occupancy = 0] true for 3/15 min",
+      "data": {
+        "rule": "Empty Room Shutdown",
+        "elapsed": 3,
+        "required": 15
+      }
+    },
+    {
+      "time": "TUE 15:04",
+      "minute": 2344,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 0",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "TUE 15:04",
+      "minute": 2344,
+      "type": "TIMER",
+      "text": "'Empty Room Shutdown': [occupancy = 0] true for 4/15 min",
+      "data": {
+        "rule": "Empty Room Shutdown",
+        "elapsed": 4,
+        "required": 15
+      }
+    },
+    {
+      "time": "TUE 15:05",
+      "minute": 2345,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 0",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "TUE 15:05",
+      "minute": 2345,
+      "type": "TIMER",
+      "text": "'Empty Room Shutdown': [occupancy = 0] true for 5/15 min",
+      "data": {
+        "rule": "Empty Room Shutdown",
+        "elapsed": 5,
+        "required": 15
+      }
+    },
+    {
+      "time": "TUE 15:06",
+      "minute": 2346,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 0",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "TUE 15:06",
+      "minute": 2346,
+      "type": "TIMER",
+      "text": "'Empty Room Shutdown': [occupancy = 0] true for 6/15 min",
+      "data": {
+        "rule": "Empty Room Shutdown",
+        "elapsed": 6,
+        "required": 15
+      }
+    },
+    {
+      "time": "TUE 15:07",
+      "minute": 2347,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 0",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "TUE 15:07",
+      "minute": 2347,
+      "type": "TIMER",
+      "text": "'Empty Room Shutdown': [occupancy = 0] true for 7/15 min",
+      "data": {
+        "rule": "Empty Room Shutdown",
+        "elapsed": 7,
+        "required": 15
+      }
+    },
+    {
+      "time": "TUE 15:08",
+      "minute": 2348,
+      "type": "EVENT",
+      "text": "environment occupancy 0 -> 18 (Next course starts)",
+      "data": {
+        "measurement": "OCCUPANCY",
+        "value": 18.0
+      }
+    },
+    {
+      "time": "TUE 15:08",
+      "minute": 2348,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 18",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 18.0
+      }
+    },
+    {
+      "time": "TUE 15:08",
+      "minute": 2348,
+      "type": "STATE",
+      "text": "B-204 occupancy 0 -> 18",
+      "data": {
+        "measurement": "OCCUPANCY",
+        "old": 0.0,
+        "new": 18.0
+      }
+    },
+    {
+      "time": "TUE 15:08",
+      "minute": 2348,
+      "type": "RULE",
+      "text": "'Lecture Start' triggered: occupancy 18 > 5",
+      "data": {
+        "rule": "Lecture Start",
+        "event": "triggered"
+      }
+    },
+    {
+      "time": "TUE 15:08",
+      "minute": 2348,
+      "type": "ACTION",
+      "text": "TurnOn B-204.BEAMER (rule 'Lecture Start')",
+      "data": {
+        "action": "TurnOn",
+        "target": "B-204.BEAMER",
+        "rule": "Lecture Start"
+      }
+    },
+    {
+      "time": "TUE 15:08",
+      "minute": 2348,
+      "type": "STATE",
+      "text": "B-204.BEAMER unchanged (already ACTIVE)",
+      "data": {
+        "device": "B-204.BEAMER",
+        "changed": false
+      }
+    },
+    {
+      "time": "TUE 15:08",
+      "minute": 2348,
+      "type": "TIMER",
+      "text": "'Empty Room Shutdown': [occupancy = 0] no longer true after 8 min; timer reset",
+      "data": {
+        "rule": "Empty Room Shutdown",
+        "elapsed": 8,
+        "required": 15
+      }
+    },
+    {
+      "time": "TUE 15:09",
+      "minute": 2349,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 18",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 18.0
+      }
+    },
+    {
+      "time": "TUE 15:10",
+      "minute": 2350,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 18",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 18.0
+      }
+    },
+    {
+      "time": "TUE 15:10",
+      "minute": 2350,
+      "type": "READING",
+      "text": "B-204.TEMP TEMPERATURE = 19",
+      "data": {
+        "sensor": "B-204.TEMP",
+        "measurement": "TEMPERATURE",
+        "value": 19.0
+      }
+    },
+    {
+      "time": "TUE 15:11",
+      "minute": 2351,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 18",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 18.0
+      }
+    },
+    {
+      "time": "TUE 15:12",
+      "minute": 2352,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 18",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 18.0
+      }
+    },
+    {
+      "time": "TUE 15:13",
+      "minute": 2353,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 18",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 18.0
+      }
+    },
+    {
+      "time": "TUE 15:14",
+      "minute": 2354,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 18",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 18.0
+      }
+    },
+    {
+      "time": "TUE 15:15",
+      "minute": 2355,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 18",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 18.0
+      }
+    },
+    {
+      "time": "TUE 15:15",
+      "minute": 2355,
+      "type": "READING",
+      "text": "B-204.LUX ILLUMINANCE = 520",
+      "data": {
+        "sensor": "B-204.LUX",
+        "measurement": "ILLUMINANCE",
+        "value": 520.0
+      }
+    },
+    {
+      "time": "TUE 15:16",
+      "minute": 2356,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 18",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 18.0
+      }
+    },
+    {
+      "time": "TUE 15:17",
+      "minute": 2357,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 18",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 18.0
+      }
+    },
+    {
+      "time": "TUE 15:18",
+      "minute": 2358,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 18",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 18.0
+      }
+    },
+    {
+      "time": "TUE 15:19",
+      "minute": 2359,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 18",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 18.0
+      }
+    },
+    {
+      "time": "TUE 15:20",
+      "minute": 2360,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 18",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 18.0
+      }
+    },
+    {
+      "time": "TUE 15:20",
+      "minute": 2360,
+      "type": "READING",
+      "text": "B-204.TEMP TEMPERATURE = 19",
+      "data": {
+        "sensor": "B-204.TEMP",
+        "measurement": "TEMPERATURE",
+        "value": 19.0
+      }
+    },
+    {
+      "time": "TUE 15:21",
+      "minute": 2361,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 18",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 18.0
+      }
+    },
+    {
+      "time": "TUE 15:22",
+      "minute": 2362,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 18",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 18.0
+      }
+    },
+    {
+      "time": "TUE 15:23",
+      "minute": 2363,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 18",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 18.0
+      }
+    },
+    {
+      "time": "TUE 15:24",
+      "minute": 2364,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 18",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 18.0
+      }
+    },
+    {
+      "time": "TUE 15:25",
+      "minute": 2365,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 18",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 18.0
+      }
+    },
+    {
+      "time": "TUE 15:26",
+      "minute": 2366,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 18",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 18.0
+      }
+    },
+    {
+      "time": "TUE 15:27",
+      "minute": 2367,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 18",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 18.0
+      }
+    },
+    {
+      "time": "TUE 15:28",
+      "minute": 2368,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 18",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 18.0
+      }
+    },
+    {
+      "time": "TUE 15:29",
+      "minute": 2369,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 18",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 18.0
+      }
+    },
+    {
+      "time": "TUE 15:30",
+      "minute": 2370,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 18",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 18.0
+      }
+    },
+    {
+      "time": "TUE 15:30",
+      "minute": 2370,
+      "type": "READING",
+      "text": "B-204.TEMP TEMPERATURE = 19",
+      "data": {
+        "sensor": "B-204.TEMP",
+        "measurement": "TEMPERATURE",
+        "value": 19.0
+      }
+    },
+    {
+      "time": "TUE 15:30",
+      "minute": 2370,
+      "type": "READING",
+      "text": "B-204.LUX ILLUMINANCE = 520",
+      "data": {
+        "sensor": "B-204.LUX",
+        "measurement": "ILLUMINANCE",
+        "value": 520.0
+      }
+    },
+    {
+      "time": "TUE 15:31",
+      "minute": 2371,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 18",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 18.0
+      }
+    },
+    {
+      "time": "TUE 15:32",
+      "minute": 2372,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 18",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 18.0
+      }
+    },
+    {
+      "time": "TUE 15:33",
+      "minute": 2373,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 18",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 18.0
+      }
+    },
+    {
+      "time": "TUE 15:34",
+      "minute": 2374,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 18",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 18.0
+      }
+    },
+    {
+      "time": "TUE 15:35",
+      "minute": 2375,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 18",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 18.0
+      }
+    },
+    {
+      "time": "TUE 15:36",
+      "minute": 2376,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 18",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 18.0
+      }
+    },
+    {
+      "time": "TUE 15:37",
+      "minute": 2377,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 18",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 18.0
+      }
+    },
+    {
+      "time": "TUE 15:38",
+      "minute": 2378,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 18",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 18.0
+      }
+    },
+    {
+      "time": "TUE 15:39",
+      "minute": 2379,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 18",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 18.0
+      }
+    },
+    {
+      "time": "TUE 15:40",
+      "minute": 2380,
+      "type": "EVENT",
+      "text": "environment occupancy 18 -> 0 (Course ends early)",
+      "data": {
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "TUE 15:40",
+      "minute": 2380,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 0",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "TUE 15:40",
+      "minute": 2380,
+      "type": "STATE",
+      "text": "B-204 occupancy 18 -> 0",
+      "data": {
+        "measurement": "OCCUPANCY",
+        "old": 18.0,
+        "new": 0.0
+      }
+    },
+    {
+      "time": "TUE 15:40",
+      "minute": 2380,
+      "type": "READING",
+      "text": "B-204.TEMP TEMPERATURE = 19",
+      "data": {
+        "sensor": "B-204.TEMP",
+        "measurement": "TEMPERATURE",
+        "value": 19.0
+      }
+    },
+    {
+      "time": "TUE 15:40",
+      "minute": 2380,
+      "type": "REARM",
+      "text": "'Lecture Start' conditions no longer hold (occupancy 0 > 5); rule re-armed",
+      "data": {
+        "rule": "Lecture Start",
+        "event": "rearmed"
+      }
+    },
+    {
+      "time": "TUE 15:40",
+      "minute": 2380,
+      "type": "TIMER",
+      "text": "'Empty Room Shutdown': [occupancy = 0] became true; must hold for 15 min (until TUE 15:55)",
+      "data": {
+        "rule": "Empty Room Shutdown",
+        "elapsed": 0,
+        "required": 15
+      }
+    },
+    {
+      "time": "TUE 15:41",
+      "minute": 2381,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 0",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "TUE 15:41",
+      "minute": 2381,
+      "type": "TIMER",
+      "text": "'Empty Room Shutdown': [occupancy = 0] true for 1/15 min",
+      "data": {
+        "rule": "Empty Room Shutdown",
+        "elapsed": 1,
+        "required": 15
+      }
+    },
+    {
+      "time": "TUE 15:42",
+      "minute": 2382,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 0",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "TUE 15:42",
+      "minute": 2382,
+      "type": "TIMER",
+      "text": "'Empty Room Shutdown': [occupancy = 0] true for 2/15 min",
+      "data": {
+        "rule": "Empty Room Shutdown",
+        "elapsed": 2,
+        "required": 15
+      }
+    },
+    {
+      "time": "TUE 15:43",
+      "minute": 2383,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 0",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "TUE 15:43",
+      "minute": 2383,
+      "type": "TIMER",
+      "text": "'Empty Room Shutdown': [occupancy = 0] true for 3/15 min",
+      "data": {
+        "rule": "Empty Room Shutdown",
+        "elapsed": 3,
+        "required": 15
+      }
+    },
+    {
+      "time": "TUE 15:44",
+      "minute": 2384,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 0",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "TUE 15:44",
+      "minute": 2384,
+      "type": "TIMER",
+      "text": "'Empty Room Shutdown': [occupancy = 0] true for 4/15 min",
+      "data": {
+        "rule": "Empty Room Shutdown",
+        "elapsed": 4,
+        "required": 15
+      }
+    },
+    {
+      "time": "TUE 15:45",
+      "minute": 2385,
+      "type": "EVENT",
+      "text": "environment temperature 19 -> 16 (Evening cooling)",
+      "data": {
+        "measurement": "TEMPERATURE",
+        "value": 16.0
+      }
+    },
+    {
+      "time": "TUE 15:45",
+      "minute": 2385,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 0",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "TUE 15:45",
+      "minute": 2385,
+      "type": "READING",
+      "text": "B-204.LUX ILLUMINANCE = 520",
+      "data": {
+        "sensor": "B-204.LUX",
+        "measurement": "ILLUMINANCE",
+        "value": 520.0
+      }
+    },
+    {
+      "time": "TUE 15:45",
+      "minute": 2385,
+      "type": "TIMER",
+      "text": "'Empty Room Shutdown': [occupancy = 0] true for 5/15 min",
+      "data": {
+        "rule": "Empty Room Shutdown",
+        "elapsed": 5,
+        "required": 15
+      }
+    },
+    {
+      "time": "TUE 15:46",
+      "minute": 2386,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 0",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "TUE 15:46",
+      "minute": 2386,
+      "type": "TIMER",
+      "text": "'Empty Room Shutdown': [occupancy = 0] true for 6/15 min",
+      "data": {
+        "rule": "Empty Room Shutdown",
+        "elapsed": 6,
+        "required": 15
+      }
+    },
+    {
+      "time": "TUE 15:47",
+      "minute": 2387,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 0",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "TUE 15:47",
+      "minute": 2387,
+      "type": "TIMER",
+      "text": "'Empty Room Shutdown': [occupancy = 0] true for 7/15 min",
+      "data": {
+        "rule": "Empty Room Shutdown",
+        "elapsed": 7,
+        "required": 15
+      }
+    },
+    {
+      "time": "TUE 15:48",
+      "minute": 2388,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 0",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "TUE 15:48",
+      "minute": 2388,
+      "type": "TIMER",
+      "text": "'Empty Room Shutdown': [occupancy = 0] true for 8/15 min",
+      "data": {
+        "rule": "Empty Room Shutdown",
+        "elapsed": 8,
+        "required": 15
+      }
+    },
+    {
+      "time": "TUE 15:49",
+      "minute": 2389,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 0",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "TUE 15:49",
+      "minute": 2389,
+      "type": "TIMER",
+      "text": "'Empty Room Shutdown': [occupancy = 0] true for 9/15 min",
+      "data": {
+        "rule": "Empty Room Shutdown",
+        "elapsed": 9,
+        "required": 15
+      }
+    },
+    {
+      "time": "TUE 15:50",
+      "minute": 2390,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 0",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "TUE 15:50",
+      "minute": 2390,
+      "type": "READING",
+      "text": "B-204.TEMP TEMPERATURE = 16",
+      "data": {
+        "sensor": "B-204.TEMP",
+        "measurement": "TEMPERATURE",
+        "value": 16.0
+      }
+    },
+    {
+      "time": "TUE 15:50",
+      "minute": 2390,
+      "type": "STATE",
+      "text": "B-204 temperature 19 -> 16",
+      "data": {
+        "measurement": "TEMPERATURE",
+        "old": 19.0,
+        "new": 16.0
+      }
+    },
+    {
+      "time": "TUE 15:50",
+      "minute": 2390,
+      "type": "TIMER",
+      "text": "'Empty Room Shutdown': [occupancy = 0] true for 10/15 min",
+      "data": {
+        "rule": "Empty Room Shutdown",
+        "elapsed": 10,
+        "required": 15
+      }
+    },
+    {
+      "time": "TUE 15:51",
+      "minute": 2391,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 0",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "TUE 15:51",
+      "minute": 2391,
+      "type": "TIMER",
+      "text": "'Empty Room Shutdown': [occupancy = 0] true for 11/15 min",
+      "data": {
+        "rule": "Empty Room Shutdown",
+        "elapsed": 11,
+        "required": 15
+      }
+    },
+    {
+      "time": "TUE 15:52",
+      "minute": 2392,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 0",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "TUE 15:52",
+      "minute": 2392,
+      "type": "TIMER",
+      "text": "'Empty Room Shutdown': [occupancy = 0] true for 12/15 min",
+      "data": {
+        "rule": "Empty Room Shutdown",
+        "elapsed": 12,
+        "required": 15
+      }
+    },
+    {
+      "time": "TUE 15:53",
+      "minute": 2393,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 0",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "TUE 15:53",
+      "minute": 2393,
+      "type": "TIMER",
+      "text": "'Empty Room Shutdown': [occupancy = 0] true for 13/15 min",
+      "data": {
+        "rule": "Empty Room Shutdown",
+        "elapsed": 13,
+        "required": 15
+      }
+    },
+    {
+      "time": "TUE 15:54",
+      "minute": 2394,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 0",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "TUE 15:54",
+      "minute": 2394,
+      "type": "TIMER",
+      "text": "'Empty Room Shutdown': [occupancy = 0] true for 14/15 min",
+      "data": {
+        "rule": "Empty Room Shutdown",
+        "elapsed": 14,
+        "required": 15
+      }
+    },
+    {
+      "time": "TUE 15:55",
+      "minute": 2395,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 0",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "TUE 15:55",
+      "minute": 2395,
+      "type": "TIMER",
+      "text": "'Empty Room Shutdown': [occupancy = 0] has held for 15 min since TUE 15:40 -> temporal condition satisfied",
+      "data": {
+        "rule": "Empty Room Shutdown",
+        "elapsed": 15,
+        "required": 15
+      }
+    },
+    {
+      "time": "TUE 15:55",
+      "minute": 2395,
+      "type": "RULE",
+      "text": "'Empty Room Shutdown' triggered: (occupancy 0 = 0) for 15 min [since TUE 15:40]",
+      "data": {
+        "rule": "Empty Room Shutdown",
+        "event": "triggered"
+      }
+    },
+    {
+      "time": "TUE 15:55",
+      "minute": 2395,
+      "type": "ACTION",
+      "text": "TurnOff B-204.L1 (rule 'Empty Room Shutdown')",
+      "data": {
+        "action": "TurnOff",
+        "target": "B-204.L1",
+        "rule": "Empty Room Shutdown"
+      }
+    },
+    {
+      "time": "TUE 15:55",
+      "minute": 2395,
+      "type": "STATE",
+      "text": "B-204.L1 state ACTIVE -> INACTIVE",
+      "data": {
+        "device": "B-204.L1",
+        "oldState": "ACTIVE",
+        "newState": "INACTIVE",
+        "oldMode": null,
+        "newMode": null
+      }
+    },
+    {
+      "time": "TUE 15:55",
+      "minute": 2395,
+      "type": "ACTION",
+      "text": "TurnOff B-204.L2 (rule 'Empty Room Shutdown')",
+      "data": {
+        "action": "TurnOff",
+        "target": "B-204.L2",
+        "rule": "Empty Room Shutdown"
+      }
+    },
+    {
+      "time": "TUE 15:55",
+      "minute": 2395,
+      "type": "STATE",
+      "text": "B-204.L2 state ACTIVE -> INACTIVE",
+      "data": {
+        "device": "B-204.L2",
+        "oldState": "ACTIVE",
+        "newState": "INACTIVE",
+        "oldMode": null,
+        "newMode": null
+      }
+    },
+    {
+      "time": "TUE 15:55",
+      "minute": 2395,
+      "type": "ACTION",
+      "text": "TurnOff B-204.BEAMER (rule 'Empty Room Shutdown')",
+      "data": {
+        "action": "TurnOff",
+        "target": "B-204.BEAMER",
+        "rule": "Empty Room Shutdown"
+      }
+    },
+    {
+      "time": "TUE 15:55",
+      "minute": 2395,
+      "type": "STATE",
+      "text": "B-204.BEAMER state ACTIVE -> INACTIVE",
+      "data": {
+        "device": "B-204.BEAMER",
+        "oldState": "ACTIVE",
+        "newState": "INACTIVE",
+        "oldMode": null,
+        "newMode": null
+      }
+    },
+    {
+      "time": "TUE 15:55",
+      "minute": 2395,
+      "type": "ACTION",
+      "text": "SetMode B-204.HV1 OFF (rule 'Empty Room Shutdown')",
+      "data": {
+        "action": "SetMode",
+        "target": "B-204.HV1",
+        "mode": "OFF",
+        "rule": "Empty Room Shutdown"
+      }
+    },
+    {
+      "time": "TUE 15:55",
+      "minute": 2395,
+      "type": "STATE",
+      "text": "B-204.HV1 state ACTIVE -> INACTIVE, mode HEATING -> OFF",
+      "data": {
+        "device": "B-204.HV1",
+        "oldState": "ACTIVE",
+        "newState": "INACTIVE",
+        "oldMode": "HEATING",
+        "newMode": "OFF"
+      }
+    },
+    {
+      "time": "TUE 15:56",
+      "minute": 2396,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 0",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "TUE 15:57",
+      "minute": 2397,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 0",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "TUE 15:58",
+      "minute": 2398,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 0",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "TUE 15:59",
+      "minute": 2399,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 0",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "TUE 16:00",
+      "minute": 2400,
+      "type": "READING",
+      "text": "B-204.OCC OCCUPANCY = 0",
+      "data": {
+        "sensor": "B-204.OCC",
+        "measurement": "OCCUPANCY",
+        "value": 0.0
+      }
+    },
+    {
+      "time": "TUE 16:00",
+      "minute": 2400,
+      "type": "READING",
+      "text": "B-204.TEMP TEMPERATURE = 16",
+      "data": {
+        "sensor": "B-204.TEMP",
+        "measurement": "TEMPERATURE",
+        "value": 16.0
+      }
+    },
+    {
+      "time": "TUE 16:00",
+      "minute": 2400,
+      "type": "READING",
+      "text": "B-204.LUX ILLUMINANCE = 520",
+      "data": {
+        "sensor": "B-204.LUX",
+        "measurement": "ILLUMINANCE",
+        "value": 520.0
+      }
+    }
+  ],
+  "summary": {
+    "readings": 213,
+    "stateChanges": 18,
+    "rulesTriggered": 7,
+    "actionsExecuted": 11,
+    "notifications": 2,
+    "rulesRearmed": 6,
+    "dc11Violations": 1
+  },
+  "finalState": {
+    "time": "TUE 16:00",
+    "classroom": "B-204",
+    "measurements": {
+      "occupancy": 0.0,
+      "temperature": 16.0,
+      "illuminance": 520.0
+    },
+    "equipment": {
+      "L1": {
+        "type": "Light",
+        "state": "INACTIVE"
+      },
+      "L2": {
+        "type": "Light",
+        "state": "INACTIVE"
+      },
+      "BEAMER": {
+        "type": "Projector",
+        "state": "INACTIVE"
+      },
+      "HV1": {
+        "type": "Hvac",
+        "state": "INACTIVE",
+        "mode": "OFF"
+      }
+    },
+    "notifications": [
+      "B-204 is more than 80% full.",
+      "B-204 is more than 80% full."
+    ]
+  }
+}

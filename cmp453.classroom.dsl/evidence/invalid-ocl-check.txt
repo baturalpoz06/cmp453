@@ -1,0 +1,23 @@
+> java -jar target/classroom-twin.jar check examples/invalid/eng-101-ocl.twin
+ERROR   eng-101-ocl.twin:5:1 [ocl DC-01] The 'DC01_UniqueClassroomIdentifiers' constraint is violated on 'ClassroomModel'
+ERROR   eng-101-ocl.twin:5:1 [ocl Spec 3.8] The 'UniqueRuleNames' constraint is violated on 'ClassroomModel'
+ERROR   eng-101-ocl.twin:7:1 [ocl DC-03] The 'DC03_UniqueEquipmentIdentifiers' constraint is violated on 'Classroom ENG-101'
+ERROR   eng-101-ocl.twin:7:1 [ocl DC-04] The 'DC04_UniqueSensorIdentifiers' constraint is violated on 'Classroom ENG-101'
+ERROR   eng-101-ocl.twin:7:1 [ocl DC-09] The 'DC09_NoConflictingCourses' constraint is violated on 'Classroom ENG-101'
+ERROR   eng-101-ocl.twin:7:1 [ocl DC-10] The 'DC10_EnrollmentWithinCapacity' constraint is violated on 'Classroom ENG-101'
+ERROR   eng-101-ocl.twin:18:2 [ocl Spec 3.3 / OR-01] The 'PositiveMeasurementInterval' constraint is violated on 'Sensor ENG-101.IS1'
+ERROR   eng-101-ocl.twin:22:2 [ocl DC-08] The 'DC08_StartBeforeEnd' constraint is violated on 'ScheduleEntry CENG303 TUESDAY 14:00-13:00 in ENG-101'
+ERROR   eng-101-ocl.twin:23:2 [ocl DC-08] The 'MinutesWithinScheduleDay' constraint is violated on 'ScheduleEntry CENG303 FRIDAY 23:00-24:30 in ENG-101'
+ERROR   eng-101-ocl.twin:26:1 [ocl DC-02] The 'DC02_PositiveCapacity' constraint is violated on 'Classroom ENG-102'
+ERROR   eng-101-ocl.twin:32:1 [ocl DC-01] The 'DC01_NonemptyClassroomIdentifier' constraint is violated on 'Classroom '
+ERROR   eng-101-ocl.twin:42:1 [ocl Spec 3.4 / DC-10] The 'NonnegativeEnrollment' constraint is violated on 'Course CENG303'
+ERROR   eng-101-ocl.twin:45:7 [ocl OR-05] The 'PositiveConditionDuration' constraint is violated on 'TemporalCondition in rule 'Automatic Lighting Control''
+ERROR   eng-101-ocl.twin:50:7 [ocl R-03] The 'CapacityFractionAppliesToOccupancy' constraint is violated on 'ComparisonCondition in rule 'Temperature Control''
+ERROR   eng-101-ocl.twin:55:19 [ocl R-03] The 'CapacityFractionRange' constraint is violated on 'CapacityFractionThreshold in rule 'Classroom Capacity Warning''
+ERROR   eng-101-ocl.twin:64:1 [multiplicity DC-12] The feature 'actions' of 'AutomationRule 'No Action'' with 0 values must have at least 1 values
+ERROR   eng-101-ocl.twin:68:1 [multiplicity DC-12] The feature 'conditions' of 'AutomationRule 'No Condition'' with 0 values must have at least 1 values
+ERROR   eng-101-ocl.twin:73:11 [multiplicity Spec 3.8 (AND)] The feature 'operands' of 'AndCondition in rule 'Single Operand AND'' with 1 values must have at least 2 values
+ERROR   eng-101-ocl.twin:79:7 [ocl DC-13] The 'DC13_EquipmentInRuleClassroom' constraint is violated on 'TurnOn in rule 'Foreign Device''
+ERROR   eng-101-ocl.twin:82:1 [ocl DC-15] The 'DC15_PositiveSimulationParameters' constraint is violated on 'Simulation of ENG-101'
+eng-101-ocl.twin: INVALID (20 error(s), 0 warning(s))
+[exit code 1]

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<classroom:ClassroomModel xmi:version="2.0" xsi:schemaLocation="http://www.hacettepe.edu.tr/cmp453/group16/classroom ../../cmp453.classroom/model/classroom.ecore" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:classroom="http://www.hacettepe.edu.tr/cmp453/group16/classroom">
+  <classrooms identifier="R1" name="Room One" capacity="50" floor="1">
+    <equipment xsi:type="classroom:Light" identifier="L1"/>
+    <equipment xsi:type="classroom:Projector" identifier=""/>
+    <sensors identifier="" kind="TEMPERATURE" measurementIntervalMinutes="5"/>
+    <sensors identifier="OS" kind="OCCUPANCY" measurementIntervalMinutes="5"/>
+  </classrooms>
+  <classrooms identifier="R2" name="Room Two" capacity="10">
+    <equipment xsi:type="classroom:Hvac" identifier="HX"/>
+  </classrooms>
+  <rules name="foreign hvac" classroom="//@classrooms.0">
+    <conditions xsi:type="classroom:ComparisonCondition" measurement="OCCUPANCY" operator="GREATER_THAN">
+      <threshold xsi:type="classroom:AbsoluteThreshold"/>
+    </conditions>
+    <actions xsi:type="classroom:SetMode" target="//@classrooms.1/@equipment.0" mode="COOLING"/>
+  </rules>
+  <simulations classroom="//@classrooms.0" startDay="MONDAY" startMinute="1500" durationMinutes="60"/>
+  <notificationService/>
+</classroom:ClassroomModel>

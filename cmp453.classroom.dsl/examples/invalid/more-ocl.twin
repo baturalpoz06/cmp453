@@ -1,0 +1,14 @@
+// Deliberately invalid model for the invariants that invalid/eng-101-ocl.twin does not cover:
+// NonemptyEquipmentIdentifier, NonemptySensorIdentifier, DC13_HvacInRuleClassroom, SimulationStartWithinDay.
+notification service
+classroom R1 "Room One" {
+	capacity 50
+	floor 1
+	light L1
+	projector ""
+	temperature sensor "" every 5 min
+	occupancy sensor OS every 5 min
+}
+classroom R2 "Room Two" { capacity 10 floor 0 hvac HX }
+rule "foreign hvac" in R1 { when occupancy > 0 then set R2.HX mode cooling }
+simulate R1 from Monday 25:00 for 1 hour

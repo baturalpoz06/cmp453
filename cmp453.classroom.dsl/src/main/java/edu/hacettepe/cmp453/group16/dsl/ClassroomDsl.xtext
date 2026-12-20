@@ -1,0 +1,162 @@
+// Smart Classroom Twin DSL (CMP453 Group 16, Submission 2)
+// The grammar IMPORTS the Submission 1 metamodel by its nsURI. It does not generate a metamodel.
+grammar edu.hacettepe.cmp453.group16.dsl.ClassroomDsl with org.eclipse.xtext.common.Terminals
+
+import "http://www.eclipse.org/emf/2002/Ecore" as ecore
+import "http://www.hacettepe.edu.tr/cmp453/group16/classroom" as cls
+
+// ---------------------------------------------------------------- root
+ClassroomModel returns cls::ClassroomModel:
+	{cls::ClassroomModel}
+	(notificationService=NotificationService)?
+	(classrooms+=Classroom
+	| courses+=Course
+	| rules+=AutomationRule
+	| simulations+=Simulation)*;
+
+NotificationService returns cls::NotificationService:
+	{cls::NotificationService} 'notification' 'service';
+
+// ---------------------------------------------------------------- structure
+Classroom returns cls::Classroom:
+	'classroom' identifier=Ident name=STRING '{'
+		'capacity' capacity=SignedInt
+		'floor' floor=SignedInt
+		(equipment+=Equipment
+		| sensors+=Sensor
+		| schedule+=ScheduleEntry)*
+	'}';
+
+Equipment returns cls::Equipment:
+	Projector | Light | Hvac;
+
+Projector returns cls::Projector:
+	'projector' identifier=Ident ('initially' initialState=EquipmentState)?;
+
+Light returns cls::Light:
+	'light' identifier=Ident ('initially' initialState=EquipmentState)?;
+
+Hvac returns cls::Hvac:
+	'hvac' identifier=Ident ('initially' initialState=EquipmentState)? ('mode' initialMode=HvacMode)?;
+
+Sensor returns cls::Sensor:
+	kind=SensorType 'sensor' identifier=Ident 'every' measurementIntervalMinutes=Duration;
+
+Course returns cls::Course:
+	'course' code=Ident name=STRING 'students' registeredStudents=SignedInt;
+
+ScheduleEntry returns cls::ScheduleEntry:
+	'schedule' course=[cls::Course|Ident] 'on' day=Day 'from' startMinute=Time 'to' endMinute=Time;
+
+// ---------------------------------------------------------------- rules
+// One 'when' clause = one element of AutomationRule.conditions (several clauses must all hold).
+// One 'then' clause = one element of AutomationRule.actions (executed in order).
+// The grammar deliberately allows zero clauses so that DC-12 is reported by the
+// metamodel multiplicity check (conditions 1..*, actions 1..*) instead of a parse error.
+AutomationRule returns cls::AutomationRule:
+	'rule' name=STRING 'in' classroom=[cls::Classroom|Ident] '{'
+		('when' conditions+=Condition)*
+		('then' actions+=Action)*
+	'}';
+
+Condition returns cls::Condition:
+	Conjunction;
+
+// a and b and c  ->  one AndCondition with three operands
+Conjunction returns cls::Condition:
+	Temporal ({cls::AndCondition.operands+=current} ('and' operands+=Temporal)+)?;
+
+// <condition> for <duration>  ->  TemporalCondition (must hold continuously)
+Temporal returns cls::Condition:
+	Atom ({cls::TemporalCondition.condition=current} 'for' durationMinutes=Duration)?;
+
+Atom returns cls::Condition:
+	Comparison
+	| AllOf
+	| '(' Condition ')';
+
+// explicit list form of a logical AND; may contain any number of operands
+// (fewer than 2 operands is reported by the multiplicity check of AndCondition.operands)
+AllOf returns cls::AndCondition:
+	{cls::AndCondition} 'all' '(' (operands+=Condition (',' operands+=Condition)*)? ')';
+
+Comparison returns cls::ComparisonCondition:
+	measurement=SensorType operator=Operator threshold=Threshold;
+
+Threshold returns cls::Threshold:
+	CapacityFraction | Absolute;
+
+CapacityFraction returns cls::CapacityFractionThreshold:
+	fraction=Fraction 'of' 'capacity';
+
+Absolute returns cls::AbsoluteThreshold:
+	value=Decimal;
+
+Action returns cls::Action:
+	TurnOn | TurnOff | SetMode | Notify;
+
+TurnOn returns cls::TurnOn:
+	'turn' 'on' target=[cls::Equipment|DeviceRef];
+
+TurnOff returns cls::TurnOff:
+	'turn' 'off' target=[cls::Equipment|DeviceRef];
+
+SetMode returns cls::SetMode:
+	'set' target=[cls::Hvac|DeviceRef] 'mode' mode=HvacMode;
+
+Notify returns cls::Notify:
+	'notify' target=[cls::NotificationService|ServiceRef] message=STRING;
+
+// ---------------------------------------------------------------- simulation
+Simulation returns cls::Simulation:
+	'simulate' classroom=[cls::Classroom|Ident]
+	'from' startDay=Day startMinute=Time
+	'for' durationMinutes=Duration
+	('every' intervalMinutes=Duration)?;
+
+// ---------------------------------------------------------------- enums (map onto the Ecore EEnums)
+enum EquipmentState returns cls::EquipmentState:
+	ACTIVE='on' | INACTIVE='off';
+
+enum HvacMode returns cls::HvacMode:
+	OFF='off' | HEATING='heating' | COOLING='cooling' | AUTOMATIC='automatic';
+
+enum SensorType returns cls::SensorType:
+	OCCUPANCY='occupancy' | TEMPERATURE='temperature' | ILLUMINANCE='illuminance';
+
+enum Day returns cls::DayOfWeek:
+	MONDAY='Monday' | TUESDAY='Tuesday' | WEDNESDAY='Wednesday' | THURSDAY='Thursday'
+	| FRIDAY='Friday' | SATURDAY='Saturday' | SUNDAY='Sunday';
+
+enum Operator returns cls::ComparisonOperator:
+	EQUAL='=' | GREATER_THAN='>' | LESS_THAN='<';
+
+// ---------------------------------------------------------------- datatype rules (value converters in Java)
+// Identifier such as ENG-101, P1, AC1, CENG301, B-2-14 or any quoted text "Lab 3/A".
+Ident returns ecore::EString hidden():
+	(ID | INT)+ ('-' (ID | INT)+)* | STRING;
+
+// Device reference: L1 (looked up in the rule's classroom) or ENG-102.L1 (qualified).
+DeviceRef returns ecore::EString hidden():
+	Ident ('.' Ident)?;
+
+ServiceRef returns ecore::EString:
+	'service';
+
+SignedInt returns ecore::EInt hidden():
+	'-'? INT;
+
+Decimal returns ecore::EDouble hidden():
+	'-'? INT ('.' INT)?;
+
+// 90% or 0.9
+Fraction returns ecore::EDouble hidden():
+	'-'? INT ('.' INT)? '%'?;
+
+// 09:00 -> 540 (minutes after midnight)
+Time returns ecore::EInt hidden():
+	INT ':' INT;
+
+// 10 min, 5 minutes, 2 hours, 1 hour (plain number = minutes)
+Duration returns ecore::EInt:
+	SignedInt ('min' | 'minute' | 'minutes' | 'hour' | 'hours')?;

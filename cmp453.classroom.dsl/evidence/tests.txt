@@ -1,0 +1,16 @@
+> mvn -B clean verify
+(openjdk version "25.0.2" 2026-01-20 LTS; Maven 3.9.11)
+2651 [main] INFO  .emf.mwe2.runtime.workflow.Workflow  - Done.
+Recompiling the module because of changed source code.
+Compiling 29 source files with javac [debug release 21] to target\classes
+Recompiling the module because of changed dependency.
+Compiling 7 source files with javac [debug release 21] to target\test-classes
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, -- in edu.hacettepe.cmp453.group16.CliTest
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, -- in edu.hacettepe.cmp453.group16.MetamodelTest
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, -- in edu.hacettepe.cmp453.group16.ParserTest
+Tests run: 33, Failures: 0, Errors: 0, Skipped: 0, -- in edu.hacettepe.cmp453.group16.SimulatorTest
+Tests run: 35, Failures: 0, Errors: 0, Skipped: 0, -- in edu.hacettepe.cmp453.group16.ValidationTest
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, -- in edu.hacettepe.cmp453.group16.XmiTest
+Tests run: 90, Failures: 0, Errors: 0, Skipped: 0
+Building jar: <s2-work>\group16\cmp453.classroom.dsl\target\classroom-twin.jar
+BUILD SUCCESS

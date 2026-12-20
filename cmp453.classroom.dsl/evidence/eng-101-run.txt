@@ -1,0 +1,116 @@
+> java -jar target/classroom-twin.jar simulate examples/eng-101.twin examples/eng-101.json --log evidence/eng-101.log --json evidence/eng-101-result.json
+eng-101.twin: VALID (0 error(s), 0 warning(s))
+Smart Classroom Twin - simulation of classroom ENG-101 "Engineering Building ENG-101" (capacity 120, floor 1)
+Window: MON 09:00 - MON 11:00 (120 min), step 5 min
+Sensors: OS1 OCCUPANCY every 5 min, TS1 TEMPERATURE every 5 min, IS1 ILLUMINANCE every 5 min
+Rules: 'Automatic Lighting Control', 'Temperature Control', 'Classroom Capacity Warning'
+Scenario: ENG-101 Monday lecture (Domain Analysis Specification, section 9)
+------------------------------------------------------------------------------
+MON 09:00  INIT      ENG-101.P1 (Projector) state ACTIVE [scenario]
+MON 09:00  INIT      ENG-101.L1 (Light) state ACTIVE [scenario]
+MON 09:00  INIT      ENG-101.AC1 (Hvac) state INACTIVE [scenario], mode OFF [scenario]
+MON 09:00  INIT      occupancy = 0
+MON 09:00  INIT      temperature = 24
+MON 09:00  INIT      illuminance = 450
+MON 09:00  EVENT     environment occupancy 0 -> 95 (The class begins)
+MON 09:00  READING   ENG-101.OS1 OCCUPANCY = 95
+MON 09:00  STATE     ENG-101 occupancy 0 -> 95
+MON 09:00  READING   ENG-101.TS1 TEMPERATURE = 24
+MON 09:00  READING   ENG-101.IS1 ILLUMINANCE = 450
+MON 09:05  READING   ENG-101.OS1 OCCUPANCY = 95
+MON 09:05  READING   ENG-101.TS1 TEMPERATURE = 24
+MON 09:05  READING   ENG-101.IS1 ILLUMINANCE = 450
+MON 09:10  READING   ENG-101.OS1 OCCUPANCY = 95
+MON 09:10  READING   ENG-101.TS1 TEMPERATURE = 24
+MON 09:10  READING   ENG-101.IS1 ILLUMINANCE = 450
+MON 09:15  READING   ENG-101.OS1 OCCUPANCY = 95
+MON 09:15  READING   ENG-101.TS1 TEMPERATURE = 24
+MON 09:15  READING   ENG-101.IS1 ILLUMINANCE = 450
+MON 09:20  READING   ENG-101.OS1 OCCUPANCY = 95
+MON 09:20  READING   ENG-101.TS1 TEMPERATURE = 24
+MON 09:20  READING   ENG-101.IS1 ILLUMINANCE = 450
+MON 09:25  READING   ENG-101.OS1 OCCUPANCY = 95
+MON 09:25  READING   ENG-101.TS1 TEMPERATURE = 24
+MON 09:25  READING   ENG-101.IS1 ILLUMINANCE = 450
+MON 09:30  EVENT     environment temperature 24 -> 27 (Classroom temperature increases)
+MON 09:30  READING   ENG-101.OS1 OCCUPANCY = 95
+MON 09:30  READING   ENG-101.TS1 TEMPERATURE = 27
+MON 09:30  STATE     ENG-101 temperature 24 -> 27
+MON 09:30  READING   ENG-101.IS1 ILLUMINANCE = 450
+MON 09:30  RULE      'Temperature Control' triggered: occupancy 95 > 0 AND temperature 27 > 26
+MON 09:30  ACTION    SetMode ENG-101.AC1 COOLING (rule 'Temperature Control')
+MON 09:30  STATE     ENG-101.AC1 state INACTIVE -> ACTIVE, mode OFF -> COOLING
+MON 09:35  READING   ENG-101.OS1 OCCUPANCY = 95
+MON 09:35  READING   ENG-101.TS1 TEMPERATURE = 27
+MON 09:35  READING   ENG-101.IS1 ILLUMINANCE = 450
+MON 09:40  READING   ENG-101.OS1 OCCUPANCY = 95
+MON 09:40  READING   ENG-101.TS1 TEMPERATURE = 27
+MON 09:40  READING   ENG-101.IS1 ILLUMINANCE = 450
+MON 09:45  READING   ENG-101.OS1 OCCUPANCY = 95
+MON 09:45  READING   ENG-101.TS1 TEMPERATURE = 27
+MON 09:45  READING   ENG-101.IS1 ILLUMINANCE = 450
+MON 09:50  READING   ENG-101.OS1 OCCUPANCY = 95
+MON 09:50  READING   ENG-101.TS1 TEMPERATURE = 27
+MON 09:50  READING   ENG-101.IS1 ILLUMINANCE = 450
+MON 09:55  READING   ENG-101.OS1 OCCUPANCY = 95
+MON 09:55  READING   ENG-101.TS1 TEMPERATURE = 27
+MON 09:55  READING   ENG-101.IS1 ILLUMINANCE = 450
+MON 10:00  EVENT     environment occupancy 95 -> 110 (Actual occupancy increases)
+MON 10:00  READING   ENG-101.OS1 OCCUPANCY = 110
+MON 10:00  STATE     ENG-101 occupancy 95 -> 110
+MON 10:00  READING   ENG-101.TS1 TEMPERATURE = 27
+MON 10:00  READING   ENG-101.IS1 ILLUMINANCE = 450
+MON 10:00  RULE      'Classroom Capacity Warning' triggered: occupancy 110 > 90% of capacity (108)
+MON 10:00  NOTIFY    [ENG-101] Classroom occupancy is approaching the capacity limit. (rule 'Classroom Capacity Warning')
+MON 10:05  READING   ENG-101.OS1 OCCUPANCY = 110
+MON 10:05  READING   ENG-101.TS1 TEMPERATURE = 27
+MON 10:05  READING   ENG-101.IS1 ILLUMINANCE = 450
+MON 10:10  READING   ENG-101.OS1 OCCUPANCY = 110
+MON 10:10  READING   ENG-101.TS1 TEMPERATURE = 27
+MON 10:10  READING   ENG-101.IS1 ILLUMINANCE = 450
+MON 10:15  READING   ENG-101.OS1 OCCUPANCY = 110
+MON 10:15  READING   ENG-101.TS1 TEMPERATURE = 27
+MON 10:15  READING   ENG-101.IS1 ILLUMINANCE = 450
+MON 10:20  READING   ENG-101.OS1 OCCUPANCY = 110
+MON 10:20  READING   ENG-101.TS1 TEMPERATURE = 27
+MON 10:20  READING   ENG-101.IS1 ILLUMINANCE = 450
+MON 10:25  READING   ENG-101.OS1 OCCUPANCY = 110
+MON 10:25  READING   ENG-101.TS1 TEMPERATURE = 27
+MON 10:25  READING   ENG-101.IS1 ILLUMINANCE = 450
+MON 10:30  EVENT     environment occupancy 110 -> 0 (All students leave the classroom)
+MON 10:30  READING   ENG-101.OS1 OCCUPANCY = 0
+MON 10:30  STATE     ENG-101 occupancy 110 -> 0
+MON 10:30  READING   ENG-101.TS1 TEMPERATURE = 27
+MON 10:30  READING   ENG-101.IS1 ILLUMINANCE = 450
+MON 10:30  TIMER     'Automatic Lighting Control': [occupancy = 0] became true; must hold for 10 min (until MON 10:40)
+MON 10:30  REARM     'Temperature Control' conditions no longer hold (occupancy 0 > 0 AND temperature 27 > 26); rule re-armed
+MON 10:30  REARM     'Classroom Capacity Warning' conditions no longer hold (occupancy 0 > 90% of capacity (108)); rule re-armed
+MON 10:35  READING   ENG-101.OS1 OCCUPANCY = 0
+MON 10:35  READING   ENG-101.TS1 TEMPERATURE = 27
+MON 10:35  READING   ENG-101.IS1 ILLUMINANCE = 450
+MON 10:35  TIMER     'Automatic Lighting Control': [occupancy = 0] true for 5/10 min
+MON 10:40  READING   ENG-101.OS1 OCCUPANCY = 0
+MON 10:40  READING   ENG-101.TS1 TEMPERATURE = 27
+MON 10:40  READING   ENG-101.IS1 ILLUMINANCE = 450
+MON 10:40  TIMER     'Automatic Lighting Control': [occupancy = 0] has held for 10 min since MON 10:30 -> temporal condition satisfied
+MON 10:40  RULE      'Automatic Lighting Control' triggered: (occupancy 0 = 0) for 10 min [since MON 10:30]
+MON 10:40  ACTION    TurnOff ENG-101.L1 (rule 'Automatic Lighting Control')
+MON 10:40  STATE     ENG-101.L1 state ACTIVE -> INACTIVE
+MON 10:45  READING   ENG-101.OS1 OCCUPANCY = 0
+MON 10:45  READING   ENG-101.TS1 TEMPERATURE = 27
+MON 10:45  READING   ENG-101.IS1 ILLUMINANCE = 450
+MON 10:50  READING   ENG-101.OS1 OCCUPANCY = 0
+MON 10:50  READING   ENG-101.TS1 TEMPERATURE = 27
+MON 10:50  READING   ENG-101.IS1 ILLUMINANCE = 450
+MON 10:55  READING   ENG-101.OS1 OCCUPANCY = 0
+MON 10:55  READING   ENG-101.TS1 TEMPERATURE = 27
+MON 10:55  READING   ENG-101.IS1 ILLUMINANCE = 450
+MON 11:00  READING   ENG-101.OS1 OCCUPANCY = 0
+MON 11:00  READING   ENG-101.TS1 TEMPERATURE = 27
+MON 11:00  READING   ENG-101.IS1 ILLUMINANCE = 450
+------------------------------------------------------------------------------
+Summary: readings=75, stateChanges=6, rulesTriggered=3, actionsExecuted=3, notifications=1, rulesRearmed=2, dc11Violations=0
+Final state: MON 11:00: occupancy 0, temperature 27, illuminance 450, P1 ACTIVE, L1 INACTIVE, AC1 ACTIVE/COOLING
+Event log written to evidence\eng-101.log
+JSON result written to evidence\eng-101-result.json
+[exit code 0]

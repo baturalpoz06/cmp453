@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<classroom:ClassroomModel xmi:version="2.0" xsi:schemaLocation="http://www.hacettepe.edu.tr/cmp453/group16/classroom ../../cmp453.classroom/model/classroom.ecore" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:classroom="http://www.hacettepe.edu.tr/cmp453/group16/classroom">
+  <classrooms identifier="B-204" name="Seminar Room B-204" capacity="30" floor="2">
+    <equipment xsi:type="classroom:Light" identifier="L1"/>
+    <equipment xsi:type="classroom:Light" identifier="L2"/>
+    <equipment xsi:type="classroom:Projector" identifier="BEAMER" initialState="INACTIVE"/>
+    <equipment xsi:type="classroom:Hvac" identifier="HV1" initialState="INACTIVE" initialMode="OFF"/>
+    <sensors identifier="OCC" kind="OCCUPANCY" measurementIntervalMinutes="1"/>
+    <sensors identifier="TEMP" kind="TEMPERATURE" measurementIntervalMinutes="10"/>
+    <sensors identifier="LUX" kind="ILLUMINANCE" measurementIntervalMinutes="15"/>
+    <schedule day="TUESDAY" startMinute="780" endMinute="900" course="//@courses.0"/>
+    <schedule day="TUESDAY" startMinute="900" endMinute="990" course="//@courses.1"/>
+  </classrooms>
+  <classrooms identifier="Lab 3/A" name="Computer Lab 3/A" capacity="40" floor="3">
+    <equipment xsi:type="classroom:Light" identifier="LAB-LIGHTS" initialState="ACTIVE"/>
+    <equipment xsi:type="classroom:Hvac" identifier="AC-NORTH"/>
+    <equipment xsi:type="classroom:Hvac" identifier="AC-SOUTH"/>
+    <sensors identifier="O1" kind="OCCUPANCY" measurementIntervalMinutes="2"/>
+    <sensors identifier="T1" kind="TEMPERATURE" measurementIntervalMinutes="5"/>
+    <schedule day="THURSDAY" startMinute="570" endMinute="750" course="//@courses.0"/>
+  </classrooms>
+  <courses code="CENG453" name="Software Development" registeredStudents="28"/>
+  <courses code="CENG478" name="Model Driven Engineering" registeredStudents="30"/>
+  <rules name="Heat Cold Room" classroom="//@classrooms.0">
+    <conditions xsi:type="classroom:AndCondition">
+      <operands xsi:type="classroom:ComparisonCondition" measurement="OCCUPANCY" operator="GREATER_THAN">
+        <threshold xsi:type="classroom:AbsoluteThreshold"/>
+      </operands>
+      <operands xsi:type="classroom:ComparisonCondition" measurement="TEMPERATURE" operator="LESS_THAN">
+        <threshold xsi:type="classroom:AbsoluteThreshold" value="18.5"/>
+      </operands>
+    </conditions>
+    <actions xsi:type="classroom:SetMode" target="//@classrooms.0/@equipment.3" mode="HEATING"/>
+  </rules>
+  <rules name="Dim Room Lights" classroom="//@classrooms.0">
+    <conditions xsi:type="classroom:AndCondition">
+      <operands xsi:type="classroom:ComparisonCondition" measurement="OCCUPANCY" operator="GREATER_THAN">
+        <threshold xsi:type="classroom:AbsoluteThreshold"/>
+      </operands>
+      <operands xsi:type="classroom:ComparisonCondition" measurement="ILLUMINANCE" operator="LESS_THAN">
+        <threshold xsi:type="classroom:AbsoluteThreshold" value="300.0"/>
+      </operands>
+    </conditions>
+    <actions xsi:type="classroom:TurnOn" target="//@classrooms.0/@equipment.0"/>
+    <actions xsi:type="classroom:TurnOn" target="//@classrooms.0/@equipment.1"/>
+  </rules>
+  <rules name="Lecture Start" classroom="//@classrooms.0">
+    <conditions xsi:type="classroom:ComparisonCondition" measurement="OCCUPANCY" operator="GREATER_THAN">
+      <threshold xsi:type="classroom:AbsoluteThreshold" value="5.0"/>
+    </conditions>
+    <actions xsi:type="classroom:TurnOn" target="//@classrooms.0/@equipment.2"/>
+  </rules>
+  <rules name="Crowded Seminar" classroom="//@classrooms.0">
+    <conditions xsi:type="classroom:ComparisonCondition" measurement="OCCUPANCY" operator="GREATER_THAN">
+      <threshold xsi:type="classroom:CapacityFractionThreshold" fraction="0.8"/>
+    </conditions>
+    <actions xsi:type="classroom:Notify" message="B-204 is more than 80% full." target="//@notificationService"/>
+  </rules>
+  <rules name="Empty Room Shutdown" classroom="//@classrooms.0">
+    <conditions xsi:type="classroom:TemporalCondition" durationMinutes="15">
+      <condition xsi:type="classroom:ComparisonCondition" measurement="OCCUPANCY" operator="EQUAL">
+        <threshold xsi:type="classroom:AbsoluteThreshold"/>
+      </condition>
+    </conditions>
+    <actions xsi:type="classroom:TurnOff" target="//@classrooms.0/@equipment.0"/>
+    <actions xsi:type="classroom:TurnOff" target="//@classrooms.0/@equipment.1"/>
+    <actions xsi:type="classroom:TurnOff" target="//@classrooms.0/@equipment.2"/>
+    <actions xsi:type="classroom:SetMode" target="//@classrooms.0/@equipment.3" mode="OFF"/>
+  </rules>
+  <rules name="Lab Cooling" classroom="//@classrooms.1">
+    <conditions xsi:type="classroom:TemporalCondition" durationMinutes="10">
+      <condition xsi:type="classroom:AndCondition">
+        <operands xsi:type="classroom:ComparisonCondition" measurement="OCCUPANCY" operator="GREATER_THAN">
+          <threshold xsi:type="classroom:AbsoluteThreshold"/>
+        </operands>
+        <operands xsi:type="classroom:ComparisonCondition" measurement="TEMPERATURE" operator="GREATER_THAN">
+          <threshold xsi:type="classroom:AbsoluteThreshold" value="24.0"/>
+        </operands>
+      </condition>
+    </conditions>
+    <actions xsi:type="classroom:SetMode" target="//@classrooms.1/@equipment.1" mode="COOLING"/>
+    <actions xsi:type="classroom:SetMode" target="//@classrooms.1/@equipment.2" mode="AUTOMATIC"/>
+  </rules>
+  <simulations classroom="//@classrooms.0" startDay="TUESDAY" startMinute="780" durationMinutes="180" intervalMinutes="10"/>
+  <simulations classroom="//@classrooms.1" startDay="THURSDAY" startMinute="570" durationMinutes="60"/>
+  <notificationService/>
+</classroom:ClassroomModel>

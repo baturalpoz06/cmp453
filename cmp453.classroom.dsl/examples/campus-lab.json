@@ -1,0 +1,17 @@
+{
+  "description": "Lab 3/A Thursday morning: a temporal condition over an AND that is reset once and then satisfied",
+  "classroom": "Lab 3/A",
+  "initialState": {
+    "occupancy": 0,
+    "temperature": 23.0,
+    "equipment": {
+      "AC-NORTH": { "state": "INACTIVE", "mode": "OFF" }
+    }
+  },
+  "events": [
+    { "time": "09:30", "measurement": "OCCUPANCY", "value": 35, "description": "Lab session starts" },
+    { "time": "09:40", "measurement": "TEMPERATURE", "value": 25.0, "description": "Computers heat the room" },
+    { "time": "09:45", "measurement": "TEMPERATURE", "value": 24.0, "description": "Window opened" },
+    { "time": "09:50", "measurement": "TEMPERATURE", "value": 26.0, "description": "Window closed" }
+  ]
+}

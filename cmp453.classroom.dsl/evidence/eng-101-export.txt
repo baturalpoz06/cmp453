@@ -1,0 +1,4 @@
+> java -jar target/classroom-twin.jar export examples/eng-101.twin evidence/eng-101.xmi
+eng-101.twin: VALID (0 error(s), 0 warning(s))
+Exported eng-101.xmi (schemaLocation ../../cmp453.classroom/model/classroom.ecore)
+[exit code 0]

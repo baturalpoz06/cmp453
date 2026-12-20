@@ -1,0 +1,23 @@
+// Valid model at the boundaries of the constraints (no error expected): enrollment equal to
+// capacity, capacity 1, back-to-back and same-course schedules, 00:00-24:00, 0% and 100%, 1-minute simulation.
+notification service
+classroom R1 "Room One" {
+	capacity 10
+	floor -1
+	light L1
+	hvac AC1
+	occupancy sensor OS every 1 min
+	temperature sensor TS every 5 min
+	schedule A on Monday from 08:00 to 10:00
+	schedule B on Monday from 10:00 to 12:00
+	schedule A on Monday from 08:30 to 09:30
+	schedule B on Sunday from 00:00 to 24:00
+}
+classroom R2 "Tiny" { capacity 1 floor 0 schedule ONE on Friday from 08:00 to 09:00 }
+course A "A" students 0
+course B "B" students 10
+course ONE "One" students 1
+rule "lo" in R1 { when occupancy > 0% of capacity for 1 min then turn on L1 }
+rule "hi" in R1 { when occupancy = 100% of capacity then notify service "full" }
+rule "and" in R1 { when all(occupancy > 0, temperature < 18.5, temperature > -5) then set AC1 mode heating }
+simulate R1 from Saturday 23:59 for 1 min every 1 min

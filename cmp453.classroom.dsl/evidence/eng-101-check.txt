@@ -1,0 +1,3 @@
+> java -jar target/classroom-twin.jar check examples/eng-101.twin
+eng-101.twin: VALID (0 error(s), 0 warning(s))
+[exit code 0]

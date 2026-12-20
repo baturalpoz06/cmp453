@@ -1,0 +1,23 @@
+{
+  "description": "B-204 Tuesday afternoon: heating, dim lights, repeated crowding, a DC-11 sensor fault, an interrupted and a completed empty period",
+  "classroom": "B-204",
+  "initialState": {
+    "occupancy": 0,
+    "temperature": 17.0,
+    "illuminance": 250
+  },
+  "events": [
+    { "time": "13:02", "measurement": "OCCUPANCY", "value": 12, "description": "Students arrive" },
+    { "time": "13:20", "measurement": "TEMPERATURE", "value": 19.0, "description": "Room warms up" },
+    { "time": "13:30", "measurement": "ILLUMINANCE", "value": 520, "description": "Daylight" },
+    { "time": "13:40", "measurement": "OCCUPANCY", "value": 26, "description": "Latecomers" },
+    { "time": "13:50", "measurement": "OCCUPANCY", "value": 20, "description": "Some students leave" },
+    { "time": "14:05", "measurement": "OCCUPANCY", "value": 27, "description": "Room fills again" },
+    { "time": "14:20", "measurement": "OCCUPANCY", "value": 35, "description": "Faulty sensor value above capacity" },
+    { "time": "14:21", "measurement": "OCCUPANCY", "value": 27, "description": "Sensor back to normal" },
+    { "time": "15:00", "measurement": "OCCUPANCY", "value": 0, "description": "Break between courses" },
+    { "time": "15:08", "measurement": "OCCUPANCY", "value": 18, "description": "Next course starts" },
+    { "time": "15:40", "measurement": "OCCUPANCY", "value": 0, "description": "Course ends early" },
+    { "time": "15:45", "measurement": "TEMPERATURE", "value": 16.0, "description": "Evening cooling" }
+  ]
+}
